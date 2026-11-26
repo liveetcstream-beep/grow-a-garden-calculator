@@ -1,35 +1,27 @@
 import { MetadataRoute } from 'next'
 
-// SEO-tool crawlers that burn Vercel ISR Reads / CDN Requests without
-// sending real visitors. Googlebot, Bingbot and other search engines
-// stay allowed via the wildcard rule below.
-const BLOCKED_BOTS = [
+// Allowlist: only Google, Bing and Ahrefs may crawl the site.
+// Every other bot is blocked — SEO-tool crawlers were burning Vercel
+// ISR Reads / CDN Requests without sending real visitors.
+// Google-InspectionTool is Google's own Search Console live-test crawler.
+const ALLOWED_BOTS = [
+  'Googlebot',
+  'Google-InspectionTool',
+  'Bingbot',
   'AhrefsBot',
-  'SemrushBot',
-  'MJ12bot',
-  'DotBot',
-  'PetalBot',
-  'BLEXBot',
-  'DataForSeoBot',
-  'Serpstatbot',
-  'MegaIndex',
-  'SEOkicks',
-  'LinkpadBot',
-  'Sogou web spider',
-  'Exabot',
 ]
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: BLOCKED_BOTS,
-        disallow: '/',
+        userAgent: ALLOWED_BOTS,
+        allow: '/',
+        disallow: ['/api/', '/_next/'],
       },
       {
         userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: '/',
       },
     ],
     sitemap: 'https://growagardencalcs.com/sitemap.xml',
