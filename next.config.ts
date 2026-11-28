@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // www serves the site (200) with no redirect — consolidate on the apex domain.
+        source: "/:path*",
+        has: [{ type: "host", value: "www.growagardencalcs.com" }],
+        destination: "https://growagardencalcs.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/mutation/aurora",
         destination: "/aurora-mutation",
         permanent: true,
