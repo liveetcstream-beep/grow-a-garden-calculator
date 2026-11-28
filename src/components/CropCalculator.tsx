@@ -45,11 +45,12 @@ export default function CropCalculator() {
   }, [activeMutCategory]);
 
   const toggleMutation = (mut: Mutation) => {
-    setSelectedMutations(prev =>
-      prev.find(m => m.id === mut.id)
-        ? prev.filter(m => m.id !== mut.id)
-        : [...prev, mut]
-    );
+    setSelectedMutations(prev => {
+      if (prev.find(m => m.id === mut.id)) return prev.filter(m => m.id !== mut.id);
+      // Only one growth variant (Silver/Golden/Rainbow) can be active at a time
+      const next = mut.category === "Growth" ? prev.filter(m => m.category !== "Growth") : prev;
+      return [...next, mut];
+    });
   };
 
   const result = useMemo(() => {
@@ -214,6 +215,9 @@ export default function CropCalculator() {
         </div>
 
         {/* Category Tabs */}
+        <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>
+          Only one growth variant (Silver, Golden or Rainbow) can be active at a time — picking another replaces it. Environmental mutations add into a shared bracket.
+        </p>
         <div className="flex gap-1 overflow-x-auto pb-3 mb-4" style={{ scrollbarWidth: 'none' }}>
           <button
             onClick={() => setActiveMutCategory("All")}
@@ -324,7 +328,7 @@ export default function CropCalculator() {
         {/* Formula Breakdown */}
         <div className="mt-5 p-4 rounded-xl text-xs font-mono" style={{ background: 'var(--surface-1)', color: 'var(--muted)' }}>
           <p className="mb-1"><span style={{ color: 'var(--accent)' }}>Base</span> = {customBasePrice ?? selectedCrop.basePrice} × {weight}² = {formatNumber(result.baseValue)}</p>
-          <p className="mb-1"><span style={{ color: 'var(--secondary)' }}>Mutations</span> = {result.baseValue.toFixed(0)} × {formatNumber(result.mutationMultiplier)} = {formatNumber(result.mutationValue)}</p>
+          <p className="mb-1"><span style={{ color: 'var(--secondary)' }}>Mutations</span> = {result.baseValue.toFixed(0)} × {formatNumber(result.variantMultiplier)} variant × {formatNumber(result.envBracket)} bracket = {formatNumber(result.mutationValue)}</p>
           <p><span style={{ color: 'var(--primary)' }}>Final</span> = {formatNumber(result.mutationValue)} × {result.friendBoostMultiplier} × {quantity} = <strong style={{ color: 'var(--primary)' }}>{formatNumber(result.finalValue)}</strong></p>
         </div>
       </div>
