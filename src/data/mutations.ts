@@ -1,6 +1,7 @@
 export interface Mutation {
   id: string;
   name: string;
+  aliases?: string[];
   multiplier: number;
   category: string;
   color: string;
@@ -85,7 +86,7 @@ export const MUTATIONS: Mutation[] = [
   { id: "amber", name: "Amber", multiplier: 10, category: "Organic", color: "#FFBF00", description: "Preserved in amber", howToGet: "Raptor or Amber spray" },
   { id: "oldamber", name: "OldAmber", multiplier: 20, category: "Organic", color: "#FF8000", description: "Aged amber", howToGet: "Let Amber age" },
   { id: "ancientamber", name: "AncientAmber", multiplier: 50, category: "Organic", color: "#CC5500", description: "Ancient amber", howToGet: "Let OldAmber age" },
-  { id: "rot", name: "Rot", multiplier: 8, category: "Organic", color: "#556B2F", description: "Rotting decay", howToGet: "Mandrake pet mutation" },
+  { id: "rot", name: "Rot", aliases: ["Rotting"], multiplier: 8, category: "Organic", color: "#556B2F", description: "Rotting decay", howToGet: "Mandrake pet mutation" },
   { id: "gloom", name: "Gloom", multiplier: 30, category: "Organic", color: "#483D8B", description: "Bloom + Rot", howToGet: "Bloom + Rot mutation combo" },
   { id: "wilted", name: "Wilted", multiplier: 10, category: "Organic", color: "#808000", description: "Wilted plant", howToGet: "Weeping Branch" },
   { id: "withered", name: "Withered", multiplier: 20, category: "Organic", color: "#6B8E23", description: "Withered away", howToGet: "Weeping Branch + time" },
@@ -171,6 +172,7 @@ export const MUTATIONS: Mutation[] = [
   { id: "cute", name: "Cute", multiplier: 10, category: "Holiday", color: "#FFB6C1", description: "Irresistibly cute", howToGet: "From Red Rose Fox pet" },
   { id: "heartbound", name: "Heartbound", multiplier: 50, category: "Holiday", color: "#FF1493", description: "Bound by love", howToGet: "From Red Rose Fox pet" },
   { id: "fall", name: "Fall", multiplier: 4, category: "Holiday", color: "#D2691E", description: "Autumn fall", howToGet: "Fall event mutation" },
+  { id: "haunted", name: "Haunted", multiplier: 4, category: "Holiday", color: "#8A2BE2", description: "Spooky haunted glow", howToGet: "Haunted Sprinkler during the Halloween event. Note: this is the crop mutation (×4), different from the Haunted pet mutation (×10) from the Haunted Knight pet." },
   { id: "luck", name: "Luck", multiplier: 3, category: "Holiday", color: "#00FF00", description: "Rainbow luck", howToGet: "During Rainbow Event weather" },
   { id: "moonbled", name: "Moonbled", multiplier: 25, category: "Holiday", color: "#B8860B", description: "Moon marrow", howToGet: "Moon Marrow event" },
   { id: "whalebound", name: "Whalebound", multiplier: 50, category: "Holiday", color: "#1E90FF", description: "Whale power", howToGet: "Whale pet ability" },
