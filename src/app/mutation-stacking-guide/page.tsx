@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const stackTitle = "Grow A Garden Mutation Multiplier: Stacking Guide";
 const stackDesc =
-  "Learn how mutation stacking works in Grow A Garden: only one growth variant applies, and environmental mutations add — Shocked ×100 + Frozen ×10 = ×109. Plus best combos.";
+  "Learn how mutation stacking works in Grow A Garden: only one growth variant applies, and environmental mutations add — Shocked + Frozen = ×109.";
 const stackUrl = "https://growagardencalcs.com/mutation-stacking-guide";
 
 const stackFaqs = [
