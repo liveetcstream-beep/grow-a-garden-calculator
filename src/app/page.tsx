@@ -140,8 +140,8 @@ export default function HomePage() {
                 <p>The crop tool applies its stored formula: base price × weight in kg squared, then selected mutation, boost and quantity factors.</p>
               </div>
               <div className="p-3 rounded-xl" style={{ background: "var(--surface-2)" }}>
-                <p className="font-bold text-[var(--foreground)] mb-1">🧬 Compounded Mutation Multipliers</p>
-                <p>Selected multipliers are compounded by this site&apos;s formula. See the mutation guide and verify time-sensitive mechanics in game.</p>
+                <p className="font-bold text-[var(--foreground)] mb-1">🧬 How Mutations Stack</p>
+                <p>Only one growth variant (Silver, Golden or Rainbow) can apply at a time. Environmental mutations add above ×1 into a shared bracket, and the variant multiplies the bracket. See the mutation guide and verify time-sensitive mechanics in game.</p>
               </div>
               <div className="p-3 rounded-xl" style={{ background: "var(--surface-2)" }}>
                 <p className="font-bold text-[var(--foreground)] mb-1">🔄 Data Updates</p>
