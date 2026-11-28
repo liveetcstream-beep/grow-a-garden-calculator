@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { MUTATIONS, MUTATION_CATEGORIES, Mutation } from "@/data/mutations";
-import { formatNumber } from "@/lib/calculator";
+import { calculateMutationStack, formatNumber } from "@/lib/calculator";
 
 export default function MutationCalculator() {
   const [selectedMutations, setSelectedMutations] = useState<Mutation[]>([]);
@@ -17,15 +17,18 @@ export default function MutationCalculator() {
     return muts;
   }, [activeCat, searchTerm]);
 
-  const totalMultiplier = selectedMutations.reduce((acc, m) => acc * m.multiplier, 1);
+  const stack = calculateMutationStack(selectedMutations);
+  const envMutations = selectedMutations.filter((m) => m.category !== "Growth");
+  const totalMultiplier = stack.totalMultiplier;
   const mutatedValue = baseValue * totalMultiplier;
 
   const toggleMutation = (mut: Mutation) => {
-    setSelectedMutations(prev =>
-      prev.find(m => m.id === mut.id)
-        ? prev.filter(m => m.id !== mut.id)
-        : [...prev, mut]
-    );
+    setSelectedMutations(prev => {
+      if (prev.find(m => m.id === mut.id)) return prev.filter(m => m.id !== mut.id);
+      // Only one growth variant (Silver/Golden/Rainbow) can be active at a time
+      const next = mut.category === "Growth" ? prev.filter(m => m.category !== "Growth") : prev;
+      return [...next, mut];
+    });
   };
 
   // Sort by multiplier for the top mutations display
@@ -78,19 +81,27 @@ export default function MutationCalculator() {
                 Clear
               </button>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {selectedMutations.map((mut, i) => (
+            <div className="flex flex-wrap gap-2 items-center">
+              {stack.variant && (
+                <span className="px-3 py-1 rounded-full text-xs font-bold cursor-pointer hover:scale-105 transition-transform" style={{ background: `${stack.variant.color}20`, color: stack.variant.color, border: `1px solid ${stack.variant.color}40` }} onClick={() => toggleMutation(stack.variant!)}>
+                  {stack.variant.name} ×{stack.variant.multiplier} (variant)
+                </span>
+              )}
+              {envMutations.map((mut, i) => (
                 <span key={mut.id} className="inline-flex items-center gap-1">
+                  {i > 0 && <span className="text-xs font-bold" style={{ color: 'var(--muted)' }}>+</span>}
                   <span className="px-3 py-1 rounded-full text-xs font-bold cursor-pointer hover:scale-105 transition-transform" style={{ background: `${mut.color}20`, color: mut.color, border: `1px solid ${mut.color}40` }} onClick={() => toggleMutation(mut)}>
                     {mut.name} ×{mut.multiplier}
                   </span>
-                  {i < selectedMutations.length - 1 && <span className="text-xs" style={{ color: 'var(--muted)' }}>×</span>}
                 </span>
               ))}
               <span className="self-center text-sm font-bold ml-2" style={{ color: 'var(--primary)' }}>
                 = ×{formatNumber(totalMultiplier)}
               </span>
             </div>
+            <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>
+              Variant ×{formatNumber(stack.variantMultiplier)} × environmental bracket ×{formatNumber(stack.envBracket)} — environmental mutations add above ×1, they don&apos;t multiply each other.
+            </p>
           </div>
         )}
       </div>
@@ -120,6 +131,9 @@ export default function MutationCalculator() {
         </div>
 
         {/* Mutations Grid */}
+        <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>
+          Growth variants (Silver, Golden, Rainbow): only one can be active — picking another replaces it. Environmental mutations add into a shared bracket.
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filteredMutations.map(mut => {
             const isSelected = selectedMutations.find(m => m.id === mut.id);
