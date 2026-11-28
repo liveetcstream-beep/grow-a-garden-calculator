@@ -10,15 +10,15 @@ const mutationCalcUrl = "https://growagardencalcs.com/mutation-calculator";
 const mutationCalcFaqs = [
   {
     q: "How do mutation multipliers stack in Grow A Garden?",
-    a: "Mutation multipliers multiply together, not add. A crop with Golden (×20) and Shocked (×100) sells for 2,000× its base value — which is why stacking even two strong mutations beats a dozen weak ones. Use the calculator above to test any combination.",
+    a: "Environmental mutations add into a shared bracket; only the growth variant multiplies. A crop with Golden (×20) and Shocked (×100) sells for 20 × 100 = 2,000× its base value — one environmental mutation, so the bracket is 100. Add Frozen (×10) and the bracket becomes 1 + 99 + 9 = 109, so Golden × 109 = ×2,180 — not 20 × 100 × 10. Use the calculator above to test any combination.",
   },
   {
     q: "What is the highest mutation multiplier combo?",
-    a: "The theoretical ceiling keeps rising as new mutations release, but the strongest single multipliers in our database include Fractured (×92) and other event-exclusive mutations. Stack two or three top-tier mutations and the combined multiplier reaches the hundreds of thousands.",
+    a: "The theoretical ceiling keeps rising as new mutations release, but the strongest single multipliers in our database include Fractured (×92) and other event-exclusive mutations. Stack two or three top-tier mutations and the combined multiplier reaches the thousands — for example, Rainbow (×50) with Astral (×365) + Cosmic (×240) gives a bracket of 604, so 50 × 604 = ×30,200.",
   },
   {
     q: "How many mutations can a crop have at once?",
-    a: "Crops can carry many mutations simultaneously — there is no small hard cap, which is what makes stacking so powerful. Every mutation applied multiplies the total further, so late-game profit comes from piling mutations onto high base-value crops.",
+    a: "Crops can carry many mutations simultaneously — there is no small hard cap. But only one growth variant (Silver, Golden or Rainbow) can be active; environmental mutations add into the bracket, so each extra one adds its (multiplier − 1) instead of multiplying the total. Late-game profit still comes from piling mutations onto high base-value crops.",
   },
   {
     q: "Where can I learn how to get each mutation?",
@@ -89,10 +89,10 @@ export default function MutationCalculatorPage() {
           📐 How Mutation Stacking Works
         </h2>
         <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
-          In Grow A Garden, every mutation on a crop multiplies its sell value — and multiple mutations <strong style={{ color: 'var(--foreground)' }}>multiply together, not add up</strong>. A crop carrying Golden (×20) and Shocked (×100) sells for 2,000× its base value. Add a third strong mutation and you are in the hundreds of thousands. This multiplicative math is why stacking two elite mutations beats collecting a dozen weak ones, and why end-game profit comes from piling mutations onto crops that already have a high base value.
+          In Grow A Garden, one growth variant multiplies your crop&apos;s sell value, and environmental mutations add into a shared bracket. A crop carrying Golden (×20) and Shocked (×100) sells for 20 × 100 = 2,000× its base value. Add Frozen (×10) and the bracket becomes 1 + 99 + 9 = 109, so 20 × 109 = ×2,180 — the third mutation adds, it doesn&apos;t multiply the total into the tens of thousands. This additive bracket is why stacking two elite mutations still beats collecting a dozen weak ones, and why end-game profit comes from piling mutations onto crops that already have a high base value.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-          The calculator above lets you tick any of the 172 mutations in our database and see the combined multiplier instantly. Experiment with weather-event mutations, spray mutations and rare admin-event ones to find the highest-value combos — then read each mutation&apos;s page in the directory below to learn exactly how to trigger it in game. For the full mechanics, see our <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-bold">complete mutation guide</Link>. Ready to trade your stacked crop? Run both sides through our <Link href="/trade-calculator" className="text-[var(--primary)] hover:underline font-bold">gag trade calculator</Link> to get a clear WIN, FAIR, or LOSE verdict before you accept any offer. One of the strongest stacking examples is the <Link href="/mutation/fractured" className="text-[var(--primary)] hover:underline font-bold">Fractured mutation (×92)</Link> — see its full guide for how to trigger it.
+          The calculator above lets you tick any of the 173 mutations in our database and see the combined multiplier instantly. Experiment with weather-event mutations, spray mutations and rare admin-event ones to find the highest-value combos — then read each mutation&apos;s page in the directory below to learn exactly how to trigger it in game. For the full mechanics, see our <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-bold">complete mutation guide</Link>. Ready to trade your stacked crop? Run both sides through our <Link href="/trade-calculator" className="text-[var(--primary)] hover:underline font-bold">gag trade calculator</Link> to get a clear WIN, FAIR, or LOSE verdict before you accept any offer. One of the strongest stacking examples is the <Link href="/mutation/fractured" className="text-[var(--primary)] hover:underline font-bold">Fractured mutation (×92)</Link> — see its full guide for how to trigger it.
         </p>
       </div>
 
@@ -105,7 +105,7 @@ export default function MutationCalculatorPage() {
           {MUTATIONS.map(mut => (
             <Link 
               key={mut.id} 
-              href={`/mutation/${mut.id}`}
+              href={mut.id === "aurora" ? "/aurora-mutation" : `/mutation/${mut.id}`}
               className="p-3 rounded-xl text-center transition-all hover:scale-[1.03] flex flex-col items-center justify-center"
               style={{ background: 'var(--surface-1)', border: '1px solid var(--glass-border)' }}
             >
