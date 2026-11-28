@@ -8,7 +8,7 @@ const faqItems = [
   },
   {
     question: "How does the crop value calculator estimate a harvest?",
-    answer: <>This site&apos;s model multiplies stored base price by weight squared, selected mutation multipliers, the entered friend boost and quantity. For example, 10 kg produces a 100× weight factor in this model. This describes the calculator&apos;s output; it is not an official Roblox price quote or a guarantee that every current game mechanic is represented.</>,
+    answer: <>This site&apos;s model multiplies stored base price by weight squared, one growth variant, the environmental mutation bracket, the entered friend boost and quantity. For example, 10 kg produces a 100× weight factor in this model. This describes the calculator&apos;s output; it is not an official Roblox price quote or a guarantee that every current game mechanic is represented.</>,
   },
   {
     question: "Are pet estimates live trading values?",
@@ -39,13 +39,13 @@ export default function HomepageGuide({ crops }: { crops: Crop[] }) {
 
         <section aria-labelledby="home-crop-method" className="mb-10">
           <h3 id="home-crop-method" className="text-xl font-bold mb-3 text-left" style={{ color: "var(--foreground)" }}>How does the crop value calculator estimate a harvest?</h3>
-          <p className="mb-4 text-left">The crop tool uses this site&apos;s stated model: <strong>base price × weight² × selected mutation multipliers × (1 + friend boost ÷ 100) × quantity</strong>. For example, its model applies a 100× weight factor to a 10 kg entry before the other selected factors. This explains the calculator output; it does not guarantee every current in-game sale or patch follows these stored values. Search crops such as Carrot, Bamboo, Mango or Dragon Fruit, then enter the actual weight instead of relying on generic example prices.</p>
+          <p className="mb-4 text-left">The crop tool uses this site&apos;s stated model: <strong>base price × weight² × growth variant × environmental bracket × (1 + friend boost ÷ 100) × quantity</strong>. For example, its model applies a 100× weight factor to a 10 kg entry before the other selected factors. This explains the calculator output; it does not guarantee every current in-game sale or patch follows these stored values. Search crops such as Carrot, Bamboo, Mango or Dragon Fruit, then enter the actual weight instead of relying on generic example prices.</p>
           <p className="text-left">Open the <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-semibold">crop value calculator</Link>, select a plant, enter its weight in kilograms, choose the mutations shown on it, and set boost and quantity. The <Link href="/value-list" className="text-[var(--primary)] hover:underline font-semibold">Grow A Garden value list</Link> shows crop and pet records currently stored here. Calculated sell value and player trading demand are different things.</p>
         </section>
 
         <section aria-labelledby="home-mutation-weather" className="mb-10">
           <h3 id="home-mutation-weather" className="text-xl font-bold mb-3 text-left" style={{ color: "var(--foreground)" }}>What do mutations and weather have to do with crop values?</h3>
-          <p className="mb-4 text-left">This calculator multiplies selected mutation factors together. For example, its stored Golden and Rainbow entries are ×20 and ×50, so the model combines them as ×1,000 before other crop inputs. That describes this site&apos;s calculation; it does not verify that every combination is possible or current in the live game. Check in-game behavior and the relevant dataset date before using a multiplier to make a trade decision.</p>
+          <p className="mb-4 text-left">This calculator applies one growth variant and adds environmental mutations into a shared bracket. Its stored Golden and Rainbow entries are ×20 and ×50, but only one variant can be active on a fruit at a time, so the model never combines them. That describes this site&apos;s calculation; it does not verify that every combination is possible or current in the live game. Check in-game behavior and the relevant dataset date before using a multiplier to make a trade decision.</p>
           <p className="text-left">Browse the <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-semibold">Grow A Garden mutation list</Link> or use the <Link href="/mutation-calculator" className="text-[var(--primary)] hover:underline font-semibold">mutation calculator</Link>. Weather can trigger or affect mutations in games with those mechanics, but this homepage is not a live weather tracker. The site&apos;s <Link href="/grow-a-garden-2/weather-tracker" className="text-[var(--primary)] hover:underline font-semibold">weather tracker</Link> belongs to the separate Grow A Garden 2 section; do not mix its events with original Grow A Garden mechanics.</p>
         </section>
 
