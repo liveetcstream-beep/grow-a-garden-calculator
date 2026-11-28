@@ -143,6 +143,16 @@ const faqSchema = {
       name: "Can I use a spray to get Aurora mutation?",
       acceptedAnswer: { "@type": "Answer", text: "No. The Aurora mutation cannot be applied using any spray. It is exclusively weather-dependent and only triggers during the Aurora Borealis event. This is what makes it valuable — unlike Golden or Silver mutations that can be sprayed on demand, Aurora requires you to be in the right place at the right time." },
     },
+    {
+      "@type": "Question",
+      name: "What is the chance of getting the Aurora mutation?",
+      acceptedAnswer: { "@type": "Answer", text: "The game does not publish an exact chance. The Aurora Borealis event is random and applies Aurora to growing crops at random — not every crop gets it. Plant as many high-value crops as possible before the event to improve your odds." },
+    },
+    {
+      "@type": "Question",
+      name: "Can I appraise an Aurora mutation?",
+      acceptedAnswer: { "@type": "Answer", text: "There is no separate appraisal step for mutations in Grow a Garden. An Aurora crop's value comes from its ×90 multiplier — check the fruit's displayed weight and mutation tags in game, then use the calculator on this page to get its value." },
+    },
   ],
 };
 
@@ -548,6 +558,20 @@ export default function AuroraMutationPage() {
         </div>
       </section>
 
+      {/* Aurora in Grow a Garden 2 */}
+      <section className="mb-8">
+        <div className="glass-card-static p-6">
+          <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+            🎮 Aurora in Grow a Garden 2 — A Different Game
+          </h2>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+            Grow a Garden 2 is a separate game with its own Aurora mutation from Aurora weather — the ×90 multiplier on this page is for the original Grow a Garden only, so do not carry it over to GAG2. See our{" "}
+            <Link href="/grow-a-garden-2/wiki" className="text-[var(--primary)] hover:underline font-semibold">Grow a Garden 2 wiki</Link>{" "}
+            for GAG2 crops, pets and mutations.
+          </p>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="mb-8">
         <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -563,6 +587,8 @@ export default function AuroraMutationPage() {
             { q: "What crops are best for the Aurora mutation?", a: "Best crops: Dragon Fruit, Starfruit, Mango, Moon Melon. Higher base value = bigger Aurora payout since the ×90 multiplier scales up with base price. Plant as many high-value crops as possible before Aurora events." },
             { q: "Can I use a spray to get Aurora mutation?", a: "No. The Aurora mutation cannot be applied using any spray. It is exclusively weather-dependent and only triggers during the Aurora Borealis event. This rarity is exactly why Aurora is worth so much in trades." },
             { q: "Is Aurora mutation worth more than Golden?", a: `Yes — Aurora (×${auroraMut?.multiplier ?? 90}) is significantly more valuable than Golden (×${goldenMut?.multiplier ?? 20}). A crop with Aurora is worth ${Math.round((auroraMut?.multiplier ?? 90) / (goldenMut?.multiplier ?? 20))}× more than the same crop with Golden. The only tradeoff is that Aurora cannot be sprayed on demand — it's weather-only.` },
+            { q: "What is the chance of getting the Aurora mutation?", a: "The game does not publish an exact chance. The Aurora Borealis event is random and applies Aurora to growing crops at random — not every crop gets it. Plant as many high-value crops as possible before the event to improve your odds." },
+            { q: "Can I appraise an Aurora mutation?", a: "There is no separate appraisal step for mutations in Grow a Garden. An Aurora crop's value comes from its ×90 multiplier — check the fruit's displayed weight and mutation tags in game, then use the calculator on this page to get its value." },
           ].map((faq, i) => (
             <div key={i} className="glass-card-static p-5">
               <h3 className="text-base font-bold mb-2" style={{ color: "var(--foreground)" }}>{faq.q}</h3>
