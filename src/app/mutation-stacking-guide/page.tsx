@@ -3,29 +3,29 @@ import Link from "next/link";
 
 const stackTitle = "Grow A Garden Mutation Multiplier: Stacking Guide";
 const stackDesc =
-  "Learn how mutation stacking works in Grow A Garden: multipliers multiply, they don't add. Golden ×20 + Rainbow ×50 = ×1,000, plus best combos.";
+  "Learn how mutation stacking works in Grow A Garden: only one growth variant applies, and environmental mutations add — Shocked ×100 + Frozen ×10 = ×109. Plus best combos.";
 const stackUrl = "https://growagardencalcs.com/mutation-stacking-guide";
 
 const stackFaqs = [
   {
     q: "Do mutations stack in Grow A Garden?",
-    a: "Yes. Mutations on the same crop stack multiplicatively, not additively. Every active mutation multiplies the running total, so two or three strong mutations together are worth far more than the same mutations on separate crops.",
+    a: "Yes — but not by multiplying everything. Environmental mutations add above ×1: each one contributes (its multiplier − 1) to a shared bracket. Only one growth variant (Silver ×5, Golden ×20 or Rainbow ×50) can be active on a fruit at a time, and the variant multiplies the bracket.",
   },
   {
     q: "Do mutation multipliers add or multiply?",
-    a: "They multiply. Golden (×20) plus Rainbow (×50) is not ×70 — it is 20 × 50 = ×1,000. This single misunderstanding is why many players undervalue their stacked crops in trades.",
+    a: "Both — in different places. Environmental mutations add: Shocked (×100) + Frozen (×10) = 1 + 99 + 9 = ×109, not ×1,000. The growth variant multiplies the bracket: Golden (×20) with Shocked + Frozen gives 20 × 109 = ×2,180. Golden (×20) and Rainbow (×50) can never be on the same fruit — they are both growth variants.",
   },
   {
     q: "What is the best mutation stacking combo?",
-    a: "The most accessible top combo is Golden (×20) + Rainbow (×50) = ×1,000. Add Fractured (×92) and the same crop reaches ×92,000. The strongest single mutation is Goldsparkle (×500).",
+    a: "The most accessible top combo is Rainbow (×50) + Fractured (×92) = 50 × 92 = ×4,600. Add Shocked (×100) and the bracket becomes 1 + 91 + 99 = 191, so Rainbow × 191 = ×9,550. The strongest single mutation is Goldsparkle (×500).",
   },
   {
-    q: "How much is a Golden + Rainbow crop worth?",
-    a: "Take a Mango with a base value of 350. With Golden + Rainbow stacked (×1,000) it is worth 350,000. Five stacked Mangoes are worth 1,750,000 — same crop, same garden, just the right mutations.",
+    q: "How much is a Rainbow + Fractured Mango worth?",
+    a: "Take a Mango with a base value of 350. With Rainbow (×50) + Fractured (×92), the multiplier is 50 × 92 = ×4,600, so one Mango is worth 350 × 4,600 = 1,610,000. Five are worth 8,050,000 — same crop, same garden, just the right mutations.",
   },
   {
     q: "Does Fractured stack with other mutations?",
-    a: "Yes. Fractured (×92), made by combining Glitched + Plasma, multiplies with every other active mutation. Golden + Rainbow + Fractured on one crop gives 20 × 50 × 92 = ×92,000.",
+    a: "Yes. Fractured (×92), made by combining Glitched + Plasma, adds into the environmental bracket with every other active mutation. With Rainbow (×50) it gives 50 × 92 = ×4,600; add Shocked (×100) as well and the bracket becomes 1 + 91 + 99 = 191.",
   },
   {
     q: "How do I calculate my stacked crop value?",
@@ -94,8 +94,9 @@ export default function MutationStackingGuidePage() {
         </h1>
         <p className="text-sm max-w-3xl mx-auto leading-relaxed" style={{ color: "var(--muted)" }}>
           Mutation stacking is the single biggest lever on crop value in Grow A Garden — and most
-          players do the math completely wrong. Mutations do not add. They multiply. This guide
-          shows the exact formula, the best combos, and worked examples with real numbers.
+          players do the math completely wrong. Environmental mutations add above ×1 — they don&apos;t
+          multiply each other. Only one growth variant applies, and it multiplies the bracket. This
+          guide shows the exact formula, the best combos, and worked examples with real numbers.
         </p>
       </div>
 
@@ -104,13 +105,15 @@ export default function MutationStackingGuidePage() {
           The Stacking Formula
         </h2>
         <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          Final Value = Base Value × Weight² × Mutation Multiplier × (1 + Friend Boost) × Quantity.
-          The mutation multiplier itself is the product of every active mutation: multiply each
-          mutation&apos;s multiplier together, never add them.
+          Final Value = Base Value × Weight² × Variant Multiplier × Environmental Bracket × (1 + Friend Boost) × Quantity.
+          The environmental bracket is 1 + the sum of (each environmental mutation&apos;s multiplier − 1).
+          Only one variant (Normal ×1, Silver ×5, Golden ×20 or Rainbow ×50) can be active at a time.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-          That is why stacking beats spreading: the same three mutations on one crop multiply into
-          each other, while the same three mutations on three separate crops never meet.
+          That is why a stacked fruit is worth far more than a plain one — but the math is additive
+          inside the bracket, not multiplicative: two strong environmental mutations on one crop add
+          (Shocked + Frozen = ×109), they don&apos;t multiply into ×1,000. The classic textbook
+          example is Golden (×20) with Shocked (×100) + Frozen (×10): 20 × 109 = ×2,180.
         </p>
       </div>
 
@@ -119,16 +122,16 @@ export default function MutationStackingGuidePage() {
           Worked Example: Mango
         </h2>
         <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          A Mango has a base value of 350. Stack Golden (×20) and Rainbow (×50) on it and the
-          combined multiplier is 20 × 50 = <strong>×1,000</strong>. One stacked Mango is worth{" "}
-          <strong>350 × 1,000 = 350,000</strong>. Five stacked Mangoes are worth{" "}
-          <strong>1,750,000</strong>.
+          A Mango has a base value of 350. Give it Rainbow (×50) + Fractured (×92) and the
+          combined multiplier is 50 × 92 = <strong>×4,600</strong>. One Mango is worth{" "}
+          <strong>350 × 4,600 = 1,610,000</strong>. Five Mangoes are worth{" "}
+          <strong>8,050,000</strong>.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-          Add Fractured (×92) to the same Mango and the multiplier becomes 20 × 50 × 92 ={" "}
-          <strong>×92,000</strong> — a single Mango worth <strong>350 × 92,000 = 32,200,000</strong>.
-          Stack two or three top-tier mutations and the combined multiplier reaches the hundreds
-          of thousands, exactly as our{" "}
+          Add Shocked (×100) to the same Mango and the bracket becomes 1 + 91 + 99 ={" "}
+          <strong>191</strong> — Rainbow × 191 = <strong>×9,550</strong>, a single Mango worth{" "}
+          <strong>350 × 9,550 = 3,342,500</strong>. Stack two or three top-tier mutations and the
+          combined multiplier reaches the thousands, exactly as our{" "}
           <Link href="/mutation-calculator" className="text-[var(--primary)] hover:underline font-semibold">
             mutation calculator
           </Link>{" "}
@@ -142,11 +145,16 @@ export default function MutationStackingGuidePage() {
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
           <li>
-            <strong>Golden (×20) + Rainbow (×50) = ×1,000</strong> — the classic accessible top combo.
+            <strong>Rainbow (×50) + Fractured (×92) = ×4,600</strong> — Fractured comes from
+            combining Glitched + Plasma.
           </li>
           <li>
-            <strong>Golden + Rainbow + Fractured (×92) = ×92,000</strong> — Fractured comes from
-            combining Glitched + Plasma.
+            <strong>Rainbow + Shocked (×100) + Fractured = 50 × 191 = ×9,550</strong> — the bracket
+            is 1 + 99 + 91 = 191.
+          </li>
+          <li>
+            <strong>Golden (×20) + Shocked (×100) + Frozen (×10) = 20 × 109 = ×2,180</strong> — the
+            textbook example.
           </li>
           <li>
             <strong>Goldsparkle (×500)</strong> — the strongest single mutation, from the Goldfinch
