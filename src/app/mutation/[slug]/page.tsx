@@ -94,6 +94,9 @@ export default async function MutationPage({ params }: PageProps) {
   // Display name: use the first alias (e.g. "Rotting") when one exists, so the alias ranks too
   const displayName = mutation.aliases?.[0] ? `${mutation.aliases[0]} (${mutation.name})` : mutation.name;
 
+  // Aurora has a dedicated standalone page — link there instead of /mutation/aurora
+  const mutationHref = (id: string) => (id === "aurora" ? "/aurora-mutation" : `/mutation/${id}`);
+
   // Same category mutations
   const sameCat = MUTATIONS.filter(m => m.category === mutation.category && m.id !== mutation.id).slice(0, 8);
 
@@ -162,7 +165,7 @@ export default async function MutationPage({ params }: PageProps) {
           "name": `Is ${mutation.aliases[0]} the same as the ${mutation.name} mutation in Grow A Garden?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `Yes — ${mutation.aliases[0]} is another name players use for the ${mutation.name} mutation (×${mutation.multiplier}). This page covers both names.`
+            "text": `Yes — ${mutation.aliases[0]} is another name players use for the ${mutation.name} mutation (×${mutation.multiplier}).${mutation.aliases.length > 1 ? ` Players also search for it as ${mutation.aliases.slice(1).join(" or ")}.` : ""} This page covers ${mutation.aliases.length > 1 ? "all these names" : "both names"}.`
           }
         }
       ] : []),
@@ -402,7 +405,7 @@ export default async function MutationPage({ params }: PageProps) {
             {comboMutations.map(mut => (
               <Link
                 key={mut.id}
-                href={`/mutation/${mut.id}`}
+                href={mutationHref(mut.id)}
                 className="p-3 rounded-xl text-center transition-all hover:scale-105"
                 style={{ background: `${mut.color}10`, border: `1px solid ${mut.color}25` }}
               >
@@ -428,7 +431,7 @@ export default async function MutationPage({ params }: PageProps) {
           {sameCat.map(mut => (
             <Link
               key={mut.id}
-              href={`/mutation/${mut.id}`}
+              href={mutationHref(mut.id)}
               className="p-3 rounded-xl flex items-center gap-3 transition-all hover:scale-[1.03]"
               style={{ background: 'var(--surface-1)', border: '1px solid var(--glass-border)' }}
             >
@@ -470,7 +473,7 @@ export default async function MutationPage({ params }: PageProps) {
                 Is {mutation.aliases[0]} the same as the {mutation.name} mutation?
               </h3>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
-                Yes — {mutation.aliases[0]} is another name players use for the {mutation.name} mutation (×{mutation.multiplier}). This page covers both names.
+                Yes — {mutation.aliases[0]} is another name players use for the {mutation.name} mutation (×{mutation.multiplier}).{mutation.aliases.length > 1 ? ` Players also search for it as ${mutation.aliases.slice(1).join(" or ")}.` : ""} This page covers {mutation.aliases.length > 1 ? "all these names" : "both names"}.
               </p>
             </div>
           )}
