@@ -11,6 +11,7 @@ const cosmicMut = MUTATIONS.find((m) => m.id === "cosmic")!;
 const astralMut = MUTATIONS.find((m) => m.id === "astral")!;
 const goldenMut = MUTATIONS.find((m) => m.id === "golden")!;
 const rainbowMut = MUTATIONS.find((m) => m.id === "rainbow")!;
+const shockedMut = MUTATIONS.find((m) => m.id === "shocked")!;
 const moonlitMut = MUTATIONS.find((m) => m.id === "moonlit")!;
 const bloodlitMut = MUTATIONS.find((m) => m.id === "bloodlit")!;
 
@@ -121,7 +122,7 @@ const faqSchema = {
     {
       "@type": "Question",
       name: "Can Aurora combine with other mutations?",
-      acceptedAnswer: { "@type": "Answer", text: `Yes — Aurora's most important combo is with Celestial (×${celestialMut?.multiplier ?? 120}). When a crop has both Aurora and Celestial simultaneously, they combine into Cosmic (×${cosmicMut?.multiplier ?? 240}). Cosmic then combines with Galactic (×${galacticMut?.multiplier ?? 120}) to form Astral (×${astralMut?.multiplier ?? 365}) — the most powerful combo chain in GAG. Aurora also stacks with Golden, Rainbow, and any other non-combo mutations.` },
+      acceptedAnswer: { "@type": "Answer", text: `Yes — Aurora's most important combo is with Celestial (×${celestialMut?.multiplier ?? 120}). When a crop has both Aurora and Celestial simultaneously, they combine into Cosmic (×${cosmicMut?.multiplier ?? 240}). Cosmic then combines with Galactic (×${galacticMut?.multiplier ?? 120}) to form Astral (×${astralMut?.multiplier ?? 365}) — the most powerful combo chain in GAG. Aurora also adds into the environmental bracket with any other non-combo mutations, and one growth variant (Silver, Golden or Rainbow) multiplies the total.` },
     },
     {
       "@type": "Question",
@@ -348,9 +349,10 @@ export default function AuroraMutationPage() {
             🧮 Aurora Mutation Value Calculator
           </h2>
           <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--muted)" }}>
-            Aurora multiplies your crop value by <strong>×{auroraMut?.multiplier ?? 90}</strong>. Stack it with other mutations
-            for massive multi-billion payouts. Use the formula:{" "}
-            <strong style={{ color: auroraColor }}>Final Value = Base × Weight² × Aurora (×90) × [other mutations]</strong>.
+            Aurora adds ×{auroraMut?.multiplier ?? 90} into the environmental bracket. Stack it with other
+            environmental mutations — they add, they don&apos;t multiply — and one growth variant multiplies the total.
+            Use the formula:{" "}
+            <strong style={{ color: auroraColor }}>Final Value = Base × Weight² × Variant × (1 + 89 + Σ(each other mutation − 1))</strong>.
             Below are quick examples at 10 kg weight, or use the full calculator:
           </p>
 
@@ -458,7 +460,7 @@ export default function AuroraMutationPage() {
                   { combo: "Aurora + Golden", mult: (auroraMut?.multiplier ?? 90) * (goldenMut?.multiplier ?? 20), color: "#FFD700", how: "Aurora event + Golden spray or growth" },
                   { combo: "Aurora + Rainbow", mult: (auroraMut?.multiplier ?? 90) * (rainbowMut?.multiplier ?? 50), color: "#FF6B9D", how: "Aurora event + Rainbow spray or butterfly" },
                   { combo: "Aurora + Celestial → Cosmic", mult: cosmicMut?.multiplier ?? 240, color: cosmicMut?.color ?? "#DA70D6", how: "Aurora + Meteor Shower simultaneously — auto-combines" },
-                  { combo: "Aurora + Golden + Rainbow", mult: (auroraMut?.multiplier ?? 90) * (goldenMut?.multiplier ?? 20) * (rainbowMut?.multiplier ?? 50), color: "#FF6B9D", how: "Aurora event + both sprays" },
+                  { combo: "Aurora + Golden + Shocked", mult: (goldenMut?.multiplier ?? 20) * (1 + (auroraMut?.multiplier ?? 90) - 1 + (shockedMut?.multiplier ?? 100) - 1), color: "#FFD700", how: "Aurora event + Golden spray + thunderstorm" },
                   { combo: "Cosmic → + Galactic → Astral", mult: astralMut?.multiplier ?? 365, color: astralMut?.color ?? "#9400D3", how: "Cosmic + Galactic admin event — rarest chain" },
                 ].map((row) => (
                   <tr key={row.combo} style={{ borderBottom: "1px solid var(--glass-border)" }}>
@@ -582,7 +584,7 @@ export default function AuroraMutationPage() {
             { q: "What is the Aurora mutation in Grow A Garden?", a: `The Aurora mutation is an Environmental category mutation in Grow A Garden with a multiplier of ×${auroraMut?.multiplier ?? 90}. It is triggered during the Aurora Borealis weather event — when northern lights appear in the sky, growing crops have a chance to receive this mutation automatically. It cannot be applied via spray; it's weather-exclusive.` },
             { q: "How do I get the Aurora mutation in GAG?", a: "The Aurora mutation is obtained exclusively during the Aurora Borealis weather event. Have crops actively growing in your garden when northern lights appear. The mutation applies passively — no spray, pet, or manual action required. Plants that are fully grown before the event won't get it." },
             { q: "What is Aurora mutation multiplier in Grow A Garden?", a: `The Aurora mutation multiplier is ×${auroraMut?.multiplier ?? 90}. Any crop with Aurora sells for ${auroraMut?.multiplier ?? 90}× its base coin value. For example, a 10 kg Dragon Fruit with a 500 base price becomes 500 × 100 × 90 = 4,500,000 coins with Aurora alone.` },
-            { q: "Can Aurora combine with other mutations?", a: `Yes — Aurora + Celestial (×${celestialMut?.multiplier ?? 120}) = Cosmic (×${cosmicMut?.multiplier ?? 240}). Cosmic + Galactic = Astral (×${astralMut?.multiplier ?? 365}). Aurora also stacks multiplicatively with Golden, Rainbow, and all other non-combo mutations.` },
+            { q: "Can Aurora combine with other mutations?", a: `Yes — Aurora + Celestial (×${celestialMut?.multiplier ?? 120}) = Cosmic (×${cosmicMut?.multiplier ?? 240}). Cosmic + Galactic = Astral (×${astralMut?.multiplier ?? 365}). Aurora also adds into the environmental bracket with any other non-combo mutations, and one growth variant (Silver, Golden or Rainbow) multiplies the total.` },
             { q: "How rare is the Aurora mutation?", a: "Aurora is rare because it requires the Aurora Borealis weather event — a random, server-side occurrence. You can't farm it on demand. When it does fire, having many crops planted improves your chances since not every crop is guaranteed to receive it." },
             { q: "What crops are best for the Aurora mutation?", a: "Best crops: Dragon Fruit, Starfruit, Mango, Moon Melon. Higher base value = bigger Aurora payout since the ×90 multiplier scales up with base price. Plant as many high-value crops as possible before Aurora events." },
             { q: "Can I use a spray to get Aurora mutation?", a: "No. The Aurora mutation cannot be applied using any spray. It is exclusively weather-dependent and only triggers during the Aurora Borealis event. This rarity is exactly why Aurora is worth so much in trades." },
