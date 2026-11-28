@@ -156,7 +156,9 @@ export default async function MutationPage({ params }: PageProps) {
         "name": `Does ${mutation.name} stack with other mutations?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Yes! Mutations in GAG apply multiplicatively. Combining ${mutation.name} (×${mutation.multiplier}) with Golden (×20) yields a total multiplier of ${(mutation.multiplier * 20).toLocaleString()}× before weight scaling.`
+          "text": mutation.category === "Growth"
+            ? `${mutation.name} is a growth variant — only one variant (Silver, Golden or Rainbow) can be active on a fruit at a time, so it cannot stack with Golden or Rainbow. It multiplies the environmental bracket instead: with Shocked (×100) alone it gives ${(mutation.multiplier * 100).toLocaleString()}×, and adding Frozen (×10) makes the bracket 109, so ${(mutation.multiplier * 109).toLocaleString()}× before weight scaling.`
+            : `Yes! Environmental mutations add into a shared bracket. Combining ${mutation.name} (×${mutation.multiplier}) with Golden (×20) yields a total multiplier of ${(mutation.multiplier * 20).toLocaleString()}× before weight scaling — Golden is the variant and ${mutation.name} fills the bracket alone. Add a second environmental mutation and it adds (multiplier − 1) instead of multiplying.`
         }
       },
       ...(mutation.aliases?.[0] ? [
@@ -380,15 +382,29 @@ export default async function MutationPage({ params }: PageProps) {
             mutation does not care which crop it lands on — the multiplier is identical, so it is always most profitable on
             your highest base-value harvest.
           </p>
-          <p>
-            Because stacking is multiplicative, {mutation.name} (×{mutation.multiplier}) paired with Rainbow (×50) reaches{" "}
-            <strong>{(mutation.multiplier * 50).toLocaleString()}×</strong> total — turning a 50,000-coin 10&nbsp;kg harvest into{" "}
-            {(50000 * mutation.multiplier * 50).toLocaleString()} coins. This compounding is why veteran players chase
-            mutation combinations rather than single big multipliers: each additional mutation multiplies everything that
-            came before it. Plan your stacks with our{" "}
-            <Link href="/mutation-calculator" className="text-[var(--primary)] font-semibold hover:underline">mutation stacking calculator</Link>{" "}
-            before committing seeds.
-          </p>
+          {mutation.category === "Growth" ? (
+            <p>
+              {mutation.name} is a growth variant — only one variant (Silver, Golden or Rainbow) can be active on a fruit
+              at a time, so it can never pair with Golden or Rainbow. It multiplies the environmental bracket instead:
+              with Shocked (×100) alone it gives <strong>{(mutation.multiplier * 100).toLocaleString()}×</strong> total —
+              turning a 50,000-coin 10&nbsp;kg harvest into {(50000 * mutation.multiplier * 100).toLocaleString()} coins.
+              Add Frozen (×10) and the bracket becomes 109, so <strong>{(mutation.multiplier * 109).toLocaleString()}×</strong>.
+              Plan your stacks with our{" "}
+              <Link href="/mutation-calculator" className="text-[var(--primary)] font-semibold hover:underline">mutation stacking calculator</Link>{" "}
+              before committing seeds.
+            </p>
+          ) : (
+            <p>
+              Stacking is additive inside the bracket: {mutation.name} (×{mutation.multiplier}) paired with Rainbow (×50)
+              reaches <strong>{(mutation.multiplier * 50).toLocaleString()}×</strong> total — Rainbow is the variant and{" "}
+              {mutation.name} fills the bracket alone, turning a 50,000-coin 10&nbsp;kg harvest into{" "}
+              {(50000 * mutation.multiplier * 50).toLocaleString()} coins. Add Shocked (×100) as well and the bracket
+              becomes 1 + ({mutation.multiplier} − 1) + 99 = {(mutation.multiplier + 99).toLocaleString()} — it adds, it
+              never multiplies the total. Plan your stacks with our{" "}
+              <Link href="/mutation-calculator" className="text-[var(--primary)] font-semibold hover:underline">mutation stacking calculator</Link>{" "}
+              before committing seeds.
+            </p>
+          )}
         </div>
       </div>
 
@@ -464,7 +480,11 @@ export default async function MutationPage({ params }: PageProps) {
               Does {mutation.name} stack with Golden or Rainbow mutations?
             </h3>
             <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
-              Yes! Mutations in GAG apply multiplicatively. Combining {mutation.name} (×{mutation.multiplier}) with Golden (×20) yields a total multiplier of <strong>{(mutation.multiplier * 20).toLocaleString()}×</strong> before weight scaling.
+              {mutation.category === "Growth" ? (
+                <>{mutation.name} is a growth variant — only one variant (Silver, Golden or Rainbow) can be active on a fruit at a time, so it cannot stack with Golden or Rainbow. It multiplies the environmental bracket instead: with Shocked (×100) alone it gives <strong>{(mutation.multiplier * 100).toLocaleString()}×</strong>, and adding Frozen (×10) makes the bracket 109, so <strong>{(mutation.multiplier * 109).toLocaleString()}×</strong> before weight scaling.</>
+              ) : (
+                <>Yes! Environmental mutations add into a shared bracket. Combining {mutation.name} (×{mutation.multiplier}) with Golden (×20) yields a total multiplier of <strong>{(mutation.multiplier * 20).toLocaleString()}×</strong> before weight scaling — Golden is the variant and {mutation.name} fills the bracket alone. Add a second environmental mutation and it adds (multiplier − 1) instead of multiplying.</>
+              )}
             </p>
           </div>
           {mutation.aliases?.[0] && (
