@@ -91,6 +91,9 @@ export default async function MutationPage({ params }: PageProps) {
     );
   }
 
+  // Display name: use the first alias (e.g. "Rotting") when one exists, so the alias ranks too
+  const displayName = mutation.aliases?.[0] ? `${mutation.aliases[0]} (${mutation.name})` : mutation.name;
+
   // Same category mutations
   const sameCat = MUTATIONS.filter(m => m.category === mutation.category && m.id !== mutation.id).slice(0, 8);
 
@@ -152,7 +155,17 @@ export default async function MutationPage({ params }: PageProps) {
           "@type": "Answer",
           "text": `Yes! Mutations in GAG apply multiplicatively. Combining ${mutation.name} (×${mutation.multiplier}) with Golden (×20) yields a total multiplier of ${(mutation.multiplier * 20).toLocaleString()}× before weight scaling.`
         }
-      }
+      },
+      ...(mutation.aliases?.[0] ? [
+        {
+          "@type": "Question",
+          "name": `Is ${mutation.aliases[0]} the same as the ${mutation.name} mutation in Grow A Garden?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Yes — ${mutation.aliases[0]} is another name players use for the ${mutation.name} mutation (×${mutation.multiplier}). This page covers both names.`
+          }
+        }
+      ] : []),
     ]
   };
 
@@ -192,7 +205,7 @@ export default async function MutationPage({ params }: PageProps) {
                 🧬 Stored mutation data
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: 'var(--font-display)', color: mutation.color }}>
-                {mutation.name} Mutation Guide
+                {displayName} Mutation Guide
               </h1>
               <div className="flex items-center gap-3 mt-1">
                 <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: `${mutation.color}15`, color: mutation.color }}>
@@ -451,6 +464,16 @@ export default async function MutationPage({ params }: PageProps) {
               Yes! Mutations in GAG apply multiplicatively. Combining {mutation.name} (×{mutation.multiplier}) with Golden (×20) yields a total multiplier of <strong>{(mutation.multiplier * 20).toLocaleString()}×</strong> before weight scaling.
             </p>
           </div>
+          {mutation.aliases?.[0] && (
+            <div className="p-4 rounded-xl border" style={{ background: 'var(--surface-1)', borderColor: 'var(--glass-border)' }}>
+              <h3 className="text-sm font-bold mb-1" style={{ color: 'var(--foreground)' }}>
+                Is {mutation.aliases[0]} the same as the {mutation.name} mutation?
+              </h3>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
+                Yes — {mutation.aliases[0]} is another name players use for the {mutation.name} mutation (×{mutation.multiplier}). This page covers both names.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
