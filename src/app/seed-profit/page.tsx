@@ -41,7 +41,7 @@ const seedProfitFaqs = [
   },
   {
     q: "How is seed ROI calculated?",
-    a: "ROI (return on investment) is (harvest revenue − seed cost) ÷ seed cost × 100. Harvest revenue is the crop's base value scaled by weight and multiplied by any active mutation multipliers. A positive ROI means the seed earns more than it costs.",
+    a: "ROI (return on investment) is (harvest revenue − seed cost) ÷ seed cost × 100. Harvest revenue is the crop's base value scaled by weight and combined with any active mutations (one growth variant × the environmental bracket). A positive ROI means the seed earns more than it costs.",
   },
   {
     q: "Do mutations affect seed profit?",
@@ -89,7 +89,7 @@ export default function SeedProfitPage() {
           Every seed in Grow A Garden is an investment: you pay a seed cost up front, wait through the growth time, then harvest crops you can sell. Profit is simply <strong style={{ color: 'var(--foreground)' }}>harvest revenue minus seed cost</strong> — and ROI expresses that profit as a percentage of what you spent. The calculator above runs this math for all 99 crops at once, ranking them in the Top 10 Crops by ROI table so you can see the best seeds for your settings instantly.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-          Harvest revenue itself is not a fixed number. A crop&apos;s base value is scaled by its harvest weight and multiplied by every active <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-bold">mutation multiplier</Link> — which is why the calculator lets you set expected weight, growth time and mutations before comparing. Change any input and the rankings update live.
+          Harvest revenue itself is not a fixed number. A crop&apos;s base value is scaled by its harvest weight and combined with the active <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-bold">mutation multipliers</Link> — one growth variant times the environmental bracket — which is why the calculator lets you set expected weight, growth time and mutations before comparing. Change any input and the rankings update live.
         </p>
       </div>
 
