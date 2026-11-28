@@ -125,7 +125,7 @@ export default async function CropValuePage({ params }: PageProps) {
           How this estimate is calculated
         </h2>
         <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--muted)" }}>
-          The crop calculator uses <strong>{numberFormat.format(crop.basePrice)} × weight² × mutation multipliers × friend-boost factor × quantity</strong>. The displayed base price comes from the site&apos;s crop data file, whose last-change date appears above.
+          The crop calculator uses <strong>{numberFormat.format(crop.basePrice)} × weight² × growth variant × environmental bracket × friend-boost factor × quantity</strong>. The displayed base price comes from the site&apos;s crop data file, whose last-change date appears above.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
           This formula describes the site&apos;s model only. Game rules and player trade values may differ; compare an offer with current in-game information before deciding.
@@ -137,7 +137,7 @@ export default async function CropValuePage({ params }: PageProps) {
           {crop.name} value examples by weight
         </h2>
         <p className="text-xs mb-4" style={{ color: "var(--muted)" }}>
-          Formula examples use one crop and no friend boost. Golden and Rainbow use the multipliers stored in the site&apos;s mutation data.
+          Formula examples use one crop and no friend boost. Golden and Rainbow are separate growth variants — only one can apply at a time — and use the multipliers stored in the site&apos;s mutation data.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -193,7 +193,7 @@ export default async function CropValuePage({ params }: PageProps) {
         <p className="text-xs mb-4" style={{ color: "var(--muted)" }}>These are the highest multipliers currently listed in the site&apos;s mutation data.</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {topMutations.map((mutation) => (
-            <Link key={mutation.id} href={`/mutation/${mutation.id}`} className="p-3 rounded-xl text-center hover:border-[var(--primary)] transition-colors"
+            <Link key={mutation.id} href={mutation.id === "aurora" ? "/aurora-mutation" : `/mutation/${mutation.id}`} className="p-3 rounded-xl text-center hover:border-[var(--primary)] transition-colors"
               style={{ background: `${mutation.color}10`, border: `1px solid ${mutation.color}25` }}>
               <span className="block text-xs font-bold" style={{ color: mutation.color }}>{mutation.name}</span>
               <span className="block text-lg font-extrabold" style={{ color: "var(--foreground)", fontFamily: "var(--font-display)" }}>×{mutation.multiplier}</span>
