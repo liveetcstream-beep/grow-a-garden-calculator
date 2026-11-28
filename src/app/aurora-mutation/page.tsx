@@ -19,7 +19,7 @@ const featuredCrops = ["dragon-fruit", "mango", "starfruit", "watermelon", "blue
   .map((id) => CROPS.find((c) => c.id === id))
   .filter(Boolean) as typeof CROPS;
 
-const pageTitle = "Aurora Mutation Grow A Garden — ×90 Multiplier Guide 2026";
+const pageTitle = "Aurora Mutation in Grow a Garden: Multiplier & How to Get";
 const pageDesc =
   "Aurora mutation guide: how to get Aurora (×90) in Grow A Garden, Borealis event timing, best crops and the Cosmic ×240 combo. Free GAG calculator.";
 const pageUrl = "https://growagardencalcs.com/aurora-mutation";
