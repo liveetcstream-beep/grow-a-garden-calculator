@@ -6,7 +6,7 @@ import { getCanonical } from "@/lib/canonical";
 import { formatDataUpdatedAt } from "@/lib/contentDates";
 import ValueListTabs from "./ValueListTabs";
 
-const valListTitle = "Grow a Garden Pet & Crop Values List - GAG";
+const valListTitle = "Grow a Garden Values: Crop & Pet Value List (2026)";
 const valListDesc = "Browse Grow A Garden crop and pet values, compare GAG trade values, and open calculators. Dates show when each data source was last updated.";
 const valListUrl = "https://growagardencalcs.com/value-list";
 
