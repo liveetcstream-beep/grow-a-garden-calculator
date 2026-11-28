@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     q: "How do mutations change GAG values?",
-    a: "Mutations multiply a crop's base value. They stack multiplicatively — for example, a crop with Golden (×20) and Rainbow (×50) is worth 1,000x its base value. Rare mutations like Goldsparkle (×500) can turn an ordinary harvest into millions of coins. Our mutation calculator shows every mutation multiplier and lets you stack them.",
+    a: "Mutations raise a crop's base value. Environmental mutations add into a shared bracket — for example, Shocked (×100) + Frozen (×10) gives ×109 — and one growth variant (Silver ×5, Golden ×20 or Rainbow ×50) multiplies the bracket. Golden and Rainbow can never be on the same fruit. Rare mutations like Goldsparkle (×500) can turn an ordinary harvest into millions of coins. Our mutation calculator shows every mutation multiplier and lets you stack them.",
   },
   {
     q: "What does Win / Fair / Lose mean on the trade calculator?",
@@ -133,7 +133,7 @@ export default function ValueListPage() {
             Every item in Grow a Garden has a <strong>base value</strong> in coins — that is the number listed in the tables above.
             Your final sale or trade price is the base value scaled by <strong>weight</strong> (heavier harvests pay more),
             <strong> pet age and stats</strong> for pets, and <strong>mutations</strong>, which multiply the value.
-            Mutations stack multiplicatively, so combining several high-multiplier mutations is how top players reach millions of coins per harvest.
+            Mutations add into a shared bracket, and one growth variant multiplies it, so combining several high-multiplier mutations is how top players reach millions of coins per harvest.
           </p>
           <p>
             Before any big trade, run both sides through our <Link href="/trade-calculator" className="text-[var(--primary)] hover:underline font-semibold">trade calculator</Link> for
