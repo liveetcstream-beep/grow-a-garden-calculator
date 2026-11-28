@@ -97,9 +97,8 @@ export default function ValueListTabs({ crops, pets }: ValueListTabsProps) {
         </div>
       </div>
 
-      {/* Crops Value List Tab */}
-      {activeTab === "crops" && (
-        <div className="space-y-12">
+      {/* Crops Value List Tab — both tabs always render so the full list is in the server HTML; the inactive tab is hidden, not unmounted */}
+      <div className={activeTab === "crops" ? "space-y-12" : "space-y-12 hidden"}>
           {cropCategories.map(category => {
             const categoryCrops = filteredCrops.filter(c => c.category === category);
             if (categoryCrops.length === 0) return null;
@@ -148,11 +147,9 @@ export default function ValueListTabs({ crops, pets }: ValueListTabsProps) {
             );
           })}
         </div>
-      )}
 
-      {/* Pets Value List Tab */}
-      {activeTab === "pets" && (
-        <div className="space-y-12">
+      {/* Pets Value List Tab — always rendered (hidden when inactive) so pet rows are in the server HTML too */}
+      <div className={activeTab === "pets" ? "space-y-12" : "space-y-12 hidden"}>
           {petRarities.map(rarity => {
             const rarityPets = filteredPets.filter(p => p.rarity === rarity);
             if (rarityPets.length === 0) return null;
@@ -212,7 +209,6 @@ export default function ValueListTabs({ crops, pets }: ValueListTabsProps) {
             );
           })}
         </div>
-      )}
     </div>
   );
 }
