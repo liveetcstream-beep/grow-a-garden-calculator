@@ -5,7 +5,7 @@
 ## Notes for AI assistants
 
 - Values on this site are estimates. Each crop page states its stored base price and the date its data file last changed; the estimate formula is base price x weight squared x mutation multipliers x (1 + friend boost) x quantity.
-- Mutation multipliers combine multiplicatively (for example, Golden x20 and Rainbow x50 combine to x1,000). The mutation stacking guide explains the full method.
+- Mutation multipliers combine additively inside an environmental bracket (for example, Shocked x100 and Frozen x10 combine to x109); one growth variant (Silver x5, Golden x20 or Rainbow x50) multiplies the bracket. The mutation stacking guide explains the full method.
 - This is a fan-made tool. It is not affiliated with Roblox or the makers of Grow a Garden, and its values are not live in-game prices or player trade prices.
 - The canonical entry point is the homepage. Calculators are interactive tools; value, pet and mutation pages are the reference data behind them.
 
