@@ -9,11 +9,11 @@ const cropCalcUrl = "https://growagardencalcs.com/crop-calculator";
 const cropCalcFaqs = [
   {
     q: "How is crop value calculated in Grow A Garden?",
-    a: "Crop value = base value × weight scaling × mutation multipliers × friend boost. Enter your crop, its harvest weight and active mutations above and the calculator applies the verified formula instantly.",
+    a: "Crop value = base value × weight² × growth variant × environmental bracket × friend boost. Enter your crop, its harvest weight and active mutations above and the calculator applies the verified formula instantly.",
   },
   {
     q: "How does weight affect crop value?",
-    a: "Heavier harvests sell for more through logarithmic weight scaling — each tenfold increase in weight adds a flat bonus rather than multiplying. A 10kg harvest is worth notably more than a 1kg one, but a 100kg harvest is not ten times the 10kg price.",
+    a: "Heavier harvests sell for more through quadratic weight scaling — value grows with the square of the weight. A 10kg harvest has a 100× weight factor versus 1kg, so it is worth far more than a 1kg one, and a 100kg harvest has a 10,000× weight factor.",
   },
   {
     q: "What is the friend boost?",
@@ -86,10 +86,10 @@ export default function CropCalculatorPage() {
           🧮 How Crop Value Is Calculated
         </h2>
         <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
-          Every harvest in Grow A Garden is priced by one formula: <strong style={{ color: 'var(--foreground)' }}>base value × weight scaling × mutation multipliers × friend boost</strong>. The base value is fixed per crop — from 10 coins for a Carrot to 10,000 for Diamond Fruit — and everything else multiplies on top. That is why the same crop can sell for pocket change or a fortune depending on how you grew it.
+          Every harvest in Grow A Garden is priced by one formula: <strong style={{ color: 'var(--foreground)' }}>base value × weight² × growth variant × environmental bracket × friend boost</strong>. The base value is fixed per crop — from 10 coins for a Carrot to 10,000 for Diamond Fruit — and everything else multiplies on top. That is why the same crop can sell for pocket change or a fortune depending on how you grew it.
         </p>
         <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
-          <strong style={{ color: 'var(--foreground)' }}>Weight scaling</strong> is logarithmic: heavier harvests earn more, but with diminishing returns per kilogram. <strong style={{ color: 'var(--foreground)' }}>Mutations</strong> are the real multiplier — they stack multiplicatively, so a ×20 and a ×100 mutation combine to ×2,000. Test any stack in the <Link href="/mutation-calculator" className="text-[var(--primary)] hover:underline font-bold">mutation calculator</Link>, then bring the total back here.
+          <strong style={{ color: 'var(--foreground)' }}>Weight scaling</strong> is quadratic: value grows with the square of the weight — a 10 kg harvest has a 100× weight factor. <strong style={{ color: 'var(--foreground)' }}>Mutations</strong> are the real multiplier — environmental mutations add into a shared bracket, so Shocked (×100) and Frozen (×10) combine to ×109, and one growth variant multiplies the bracket. Test any stack in the <Link href="/mutation-calculator" className="text-[var(--primary)] hover:underline font-bold">mutation calculator</Link>, then bring the total back here.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
           Use the tool above before every big harvest: enter the real weight, tick your active mutations, and you will know the exact coin value before you sell — no more guessing at the market stall. For per-crop deep dives with weight tables, open any crop on the <Link href="/value-list" className="text-[var(--primary)] hover:underline font-bold">value list</Link>.
