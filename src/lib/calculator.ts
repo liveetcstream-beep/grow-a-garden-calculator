@@ -3,7 +3,53 @@ import { Mutation } from "@/data/mutations";
 /**
  * Vanilla JS Calculation Engine for Grow A Garden Calculator
  * All formulas are pure functions with zero dependencies
+ *
+ * Mutation model (verified against the Fandom wiki Crop Mutations page,
+ * https://growagarden.fandom.com/wiki/Crop_Mutations, Nov 2026):
+ * - Only ONE growth variant can be active on a fruit at a time:
+ *   Normal x1, Silver x5, Golden x20 or Rainbow x50. In this codebase the
+ *   variants are the mutations whose category is "Growth".
+ * - Environmental mutations ADD into a shared bracket:
+ *   bracket = max(1, 1 + sum(each environmental multiplier - 1)).
+ *   Example: Shocked (x100) + Frozen (x10) = 1 + 99 + 9 = x109, NOT x1,000.
+ * - Total mutation multiplier = variant x bracket.
+ *   Example: Golden (x20) + Shocked + Frozen = 20 x 109 = x2,180.
+ * - Weight uses this site's stored 1 kg convention: base x weight^2.
+ *   The wiki writes the same quadratic as base x (weight / base weight)^2;
+ *   converting to that form needs a verified base weight for every crop,
+ *   which this dataset does not store yet, so the 1 kg form is kept.
  */
+
+// ━━━━━━━━━━━━━━━━━━━━━━ MUTATION STACK (shared by every calculator) ━━━━━━━━━━━━━━━━━━━━━━
+
+export interface MutationStack {
+  variant: Mutation | null;
+  variantMultiplier: number;
+  envBracket: number;
+  totalMultiplier: number;
+}
+
+/**
+ * Split selected mutations into the single growth variant and the additive
+ * environmental bracket. Total = variant x bracket.
+ */
+export function calculateMutationStack(mutations: Mutation[]): MutationStack {
+  // Only the first Growth-category mutation counts as the variant; the UI
+  // enforces single-select for variants, so more than one should never
+  // reach this code.
+  const variant = mutations.find((m) => m.category === "Growth") ?? null;
+  const variantMultiplier = variant?.multiplier ?? 1;
+  const env = mutations.filter((m) => m.category !== "Growth");
+  const envBracket = env.length > 0
+    ? Math.max(1, 1 + env.reduce((acc, m) => acc + (m.multiplier - 1), 0))
+    : 1;
+  return {
+    variant,
+    variantMultiplier,
+    envBracket,
+    totalMultiplier: variantMultiplier * envBracket,
+  };
+}
 
 // ━━━━━━━━━━━━━━━━━━━━━━ CROP VALUE CALCULATOR ━━━━━━━━━━━━━━━━━━━━━━
 
@@ -18,6 +64,8 @@ export interface CropCalcInput {
 export interface CropCalcResult {
   baseValue: number;
   mutationMultiplier: number;
+  variantMultiplier: number;
+  envBracket: number;
   mutationValue: number;
   friendBoostMultiplier: number;
   finalValue: number;
@@ -30,12 +78,11 @@ export function calculateCropValue(input: CropCalcInput): CropCalcResult {
   // Base Value = Base Price × Weight²
   const baseValue = basePrice * Math.pow(weight, 2);
 
-  // Mutation multiplier = product of all mutation multipliers
-  const mutationMultiplier = mutations.length > 0
-    ? mutations.reduce((acc, m) => acc * m.multiplier, 1)
-    : 1;
+  // Mutation multiplier = growth variant × environmental bracket
+  const { variantMultiplier, envBracket, totalMultiplier: mutationMultiplier } =
+    calculateMutationStack(mutations);
 
-  // Mutation Value = Base Value × mutation multiplier product
+  // Mutation Value = Base Value × mutation multiplier
   const mutationValue = baseValue * mutationMultiplier;
 
   // Friend Boost multiplier
@@ -49,6 +96,8 @@ export function calculateCropValue(input: CropCalcInput): CropCalcResult {
   return {
     baseValue: Math.round(baseValue * 100) / 100,
     mutationMultiplier,
+    variantMultiplier,
+    envBracket,
     mutationValue: Math.round(mutationValue * 100) / 100,
     friendBoostMultiplier,
     finalValue: Math.round(finalValue * 100) / 100,
@@ -81,10 +130,8 @@ export interface TradeCalcResult {
 
 export function calculateTradeValue(item: TradeItem): number {
   const baseValue = item.basePrice * Math.pow(item.weight, 2);
-  const mutMult = item.mutations.length > 0
-    ? item.mutations.reduce((acc, m) => acc * m.multiplier, 1)
-    : 1;
-  return baseValue * mutMult * item.quantity;
+  const { totalMultiplier } = calculateMutationStack(item.mutations);
+  return baseValue * totalMultiplier * item.quantity;
 }
 
 export function calculateTrade(
@@ -193,9 +240,7 @@ export function calculateSeedProfit(input: SeedProfitInput): SeedProfitResult {
   const { seedCost, cropBasePrice, expectedWeight, mutations, growthTimeMinutes, quantity } = input;
 
   const baseValue = cropBasePrice * Math.pow(expectedWeight, 2);
-  const mutMult = mutations.length > 0
-    ? mutations.reduce((acc, m) => acc * m.multiplier, 1)
-    : 1;
+  const { totalMultiplier: mutMult } = calculateMutationStack(mutations);
 
   const totalRevenue = baseValue * mutMult * quantity;
   const totalCost = seedCost * quantity;
