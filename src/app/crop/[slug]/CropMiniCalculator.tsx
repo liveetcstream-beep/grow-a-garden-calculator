@@ -11,9 +11,12 @@ export default function CropMiniCalculator({ crop }: { crop: Crop }) {
   const [friendBoost, setFriendBoost] = useState(0);
 
   const toggleMut = (mut: Mutation) => {
-    setSelectedMuts(prev =>
-      prev.find(m => m.id === mut.id) ? prev.filter(m => m.id !== mut.id) : [...prev, mut]
-    );
+    setSelectedMuts(prev => {
+      if (prev.find(m => m.id === mut.id)) return prev.filter(m => m.id !== mut.id);
+      // Only one growth variant (Silver/Golden/Rainbow) can be active at a time
+      const next = mut.category === "Growth" ? prev.filter(m => m.category !== "Growth") : prev;
+      return [...next, mut];
+    });
   };
 
   const result = useMemo(() => calculateCropValue({
