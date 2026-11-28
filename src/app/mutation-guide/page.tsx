@@ -78,7 +78,7 @@ const grimMutation = MUTATIONS.find((m) => m.id === "grim");
 const faqs = [
   {
     q: "Can mutations stack in Grow A Garden?",
-    a: "Yes! Mutations in Grow A Garden stack multiplicatively, not additively. For example, if you have a Golden (×20) and Rainbow (×50) mutation on the same crop, the total multiplier is 20 × 50 = 1,000x your base value. Stack as many as possible for maximum coin earnings.",
+    a: "Yes! Environmental mutations in Grow A Garden add into a shared bracket: each one contributes (its multiplier − 1), so Shocked (×100) + Frozen (×10) gives 1 + 99 + 9 = ×109. Only one growth variant (Silver ×5, Golden ×20 or Rainbow ×50) can be active at a time, and it multiplies the bracket — Golden with Shocked + Frozen gives 20 × 109 = ×2,180. Stack strong mutations on high base-value crops for maximum coin earnings.",
   },
   {
     q: "What is the highest multiplier mutation in GAG?",
@@ -229,9 +229,13 @@ export default function MutationGuidePage() {
               <strong>500 × 100 × 20 = 1,000,000 coins</strong> in a single harvest.
             </p>
             <p>
-              Mutations stack <strong>multiplicatively</strong>, not additively. This means having Golden (×20) and Rainbow (×50)
-              simultaneously gives you a <strong>×1,000 combined multiplier</strong> — far more powerful than either alone. Advanced
-              players chain together 3, 4, or even 5+ mutations to create multi-billion coin harvests from a single crop.
+              Environmental mutations add into a shared bracket, and only one growth variant can
+              apply at a time. Golden (×20) and Rainbow (×50) can never be on the same fruit — they
+              are both growth variants. What does stack: Shocked (×100) + Frozen (×10) gives a
+              bracket of 1 + 99 + 9 = <strong>×109</strong>, and Golden multiplies it to{" "}
+              <strong>20 × 109 = ×2,180</strong>. Advanced players chain together several strong
+              environmental mutations plus one variant to create multi-billion coin harvests from a
+              single crop.
             </p>
             <p>
               Mutations are triggered by <strong>four main sources:</strong> weather events (Aurora, Night, Meteor Shower), pet passive
