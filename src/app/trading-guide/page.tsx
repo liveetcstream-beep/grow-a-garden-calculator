@@ -708,6 +708,12 @@ export default function TradingGuidePage() {
             </Link>{" "}
             — a starting point if you are new to the game.
           </li>
+          <li>
+            <Link href="/best-mutations-guide" className="text-[var(--primary)] hover:underline font-semibold">
+              Best mutations guide
+            </Link>{" "}
+            — every mutation ranked by multiplier, from Goldsparkle ×500 to Rot ×8.
+          </li>
         </ul>
         <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--muted)" }}>
           A grow a garden trade calculator is a fair trade checker, not an oracle. It is most
