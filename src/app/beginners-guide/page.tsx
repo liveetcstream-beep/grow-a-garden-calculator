@@ -695,6 +695,12 @@ export default function BeginnersGuidePage() {
             </Link>{" "}
             — how to price both sides of any trade and avoid bad deals.
           </li>
+          <li>
+            <Link href="/best-mutations-guide" className="text-[var(--primary)] hover:underline font-semibold">
+              Best mutations guide
+            </Link>{" "}
+            — every mutation ranked by multiplier, from Goldsparkle ×500 to Rot ×8.
+          </li>
         </ul>
         <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--muted)" }}>
           A good first habit: after every harvest, run your best fruit through the grow a garden
