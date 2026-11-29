@@ -680,6 +680,12 @@ export default function MutationStackingGuidePage() {
             — how to price both sides of any trade, spot bad deals and use the Win, Fair or Lose
             verdict.
           </li>
+          <li>
+            <Link href="/best-mutations-guide" className="text-[var(--primary)] hover:underline font-semibold">
+              Best mutations guide
+            </Link>{" "}
+            — every mutation ranked by multiplier, from Goldsparkle ×500 to Rot ×8.
+          </li>
         </ul>
       </div>
 
