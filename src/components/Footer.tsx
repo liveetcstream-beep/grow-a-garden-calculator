@@ -51,6 +51,9 @@ export default function Footer() {
                 { href: "/mutation/golden", label: "Mutation Guide" },
                 { href: "/aurora-mutation", label: "🌌 Aurora Mutation Guide" },
                 { href: "/pet/phoenix-stats", label: "Pet Stats" },
+                { href: "/beginners-guide", label: "📖 Beginner's Guide" },
+                { href: "/trading-guide", label: "🤝 Fair Trading Guide" },
+                { href: "/mutation-stacking-guide", label: "📐 Mutation Stacking Guide" },
               ].map(link => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-sm transition-colors hover:text-[var(--primary)]" style={{ color: 'var(--muted)' }}>
