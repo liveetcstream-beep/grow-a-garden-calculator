@@ -1,39 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const guideTitle = "Grow a Garden Beginner's Guide: Start, Grow & Earn";
+const guideTitle = "Grow a Garden Beginner's Guide: Crops, Mutations & Value";
 const guideDesc =
-  "New to Grow a Garden? Learn how to plant, grow, mutate and sell crops for Sheckles, which pets help, and how to trade fairly. Fan-made guide.";
+  "New to Grow a Garden? Learn how crops, weight and mutations set value, price a fruit before you sell, and avoid bad trades. Free calculators.";
 const guideUrl = "https://growagardencalcs.com/beginners-guide";
 
 const guideFaqs = [
   {
-    q: "How do I start playing Grow a Garden?",
-    a: "Buy seeds from the seed shop, plant them in your garden plots, wait for them to grow, harvest the fruit, and sell it for Sheckles. Then spend those Sheckles on more seeds. The whole game is that loop — grow, sell, reinvest — and the calculators on this site help you decide what to grow and what a harvest is actually worth.",
+    q: "How do I find out what my fruit is worth?",
+    a: "Note its weight, growth variant and mutations, then enter them in the crop value calculator or mutation calculator. The formula is Base Value × weight² × variant × mutation bracket. Do this before selling anything unusual, because a mutated fruit can be worth thousands of times a plain one of the same weight.",
   },
   {
-    q: "How do I earn Sheckles fast as a beginner?",
-    a: "Grow crops, harvest them heavy, and keep mutated fruit instead of selling it plain. A fruit's value grows with the square of its weight, so a heavy fruit is worth far more than a light one, and a single good mutation can multiply the value many times over. Check every harvest with the crop value calculator before you sell.",
+    q: "Is Shocked plus Frozen worth ×1,000?",
+    a: "No. Environmental mutations add: 1 + 99 + 9 = ×109. The ×1,000 figure comes from multiplying ×100 by ×10, which the verified formula does not do. A growth variant can multiply that bracket further, so Golden + Shocked + Frozen comes to ×2,180.",
   },
   {
-    q: "What is the best crop for a beginner?",
-    a: "There is no single best crop. Cheap seeds let you start the grow-sell-reinvest loop quickly, while high base-value crops like Mango (base 350) pay far more per fruit once you can afford them. Compare base values on the value list, then pick what fits your Sheckles — and remember weight matters more than the crop name alone.",
+    q: "Can a fruit be both Golden and Rainbow?",
+    a: "No. A fruit carries only one growth variant at a time, so Golden ×20 and Rainbow ×50 can never be on the same fruit. If someone offers a “Golden Rainbow” fruit, assume a mistake or a misleading claim, and check its actual stats before trading anything.",
   },
   {
-    q: "How do mutations work in Grow a Garden?",
-    a: "Mutations come from weather events, mutation sprays, and pets. There are two kinds: growth variants (Silver x5, Golden x20, Rainbow x50) — only one can be on a fruit at a time — and environmental mutations (Shocked x100, Frozen x10, Aurora x90 and more), which add into a shared bracket. Shocked + Frozen gives x109, not x1,000.",
+    q: "Why did my fruit sell for so little?",
+    a: "Check four things: the fruit’s actual weight, because value rises with weight squared; whether you added mutations instead of multiplying them; whether your multipliers predate a patch; and whether the fruit has one growth variant. Light fruit sells cheap, and most surprises come from forgetting to price a stack.",
   },
   {
-    q: "Can Golden and Rainbow stack on the same fruit?",
-    a: "No. Golden and Rainbow are both growth variants, and a fruit can only carry one growth variant at a time. This is the most common beginner mistake — and the reason so many old guides show wrong numbers. The correct combo is one variant plus as many environmental mutations as you can get.",
+    q: "Is a heavier fruit always worth more?",
+    a: "With the same variant and mutations, yes. Weight is squared, so a 3 kg Carrot is worth 10 × 9 = 90 before variants and mutations, while three 1 kg Carrots total 30. One heavy fruit usually beats several light ones, which is why weight deserves a quick check before every sale.",
   },
   {
-    q: "How do I know if a trade is fair?",
-    a: "Price both sides before you accept. Put each item into the trade calculator and it gives a Win, Fair or Lose verdict based on real values — including mutations and weight. A mutated crop is worth far more than a plain one, so a trade that looks even can be a big loss if the other side's fruit is stacked.",
+    q: "How many crops, pets and mutations are there?",
+    a: "Our data covers 99 crops, 59 pets and 173 mutations. The value list shows crop base values, the pet calculator covers all pets, and the mutation guide lists every mutation. These counts reflect our current data, and new content in later updates may change them.",
   },
   {
-    q: "Is this site affiliated with Roblox or Grow a Garden?",
-    a: "No. This is an independent fan-made resource and is not affiliated with Roblox or the game developers. Values and multipliers are taken from the game's community wiki and cross-checked against other calculators, and every calculator on this site is free with no signup.",
+    q: "Is there an official Grow a Garden formula?",
+    a: "No. Roblox and the developers never published one. The formula in this guide comes from the Fandom wiki, which is the best available community reference but not an official source. We cross-checked it against other calculators, but results are estimates and can change when the game updates.",
+  },
+  {
+    q: "Does the Pollinated mutation still give ×11?",
+    a: "No. The May 2, 2026 Bizzy Bee update patched Pollinated from ×11 to ×3. Older guides and calculators that still show ×11 are out of date. It is a good reminder to check the last-updated date on any multiplier list before pricing a fruit or a trade.",
+  },
+  {
+    q: "Can I use Grow a Garden 2 numbers here?",
+    a: "No. Grow a Garden 2 (GAG2) is a separate game, so its multipliers and values must never be mixed with the original game’s. Everything in this guide applies to the original Grow a Garden only. For GAG2, use the dedicated pages on this site instead.",
   },
 ];
 
@@ -82,6 +90,39 @@ export const metadata: Metadata = {
   },
 };
 
+const variantRows: [string, string, string][] = [
+  ["Normal", "×1", "The default"],
+  ["Silver", "×5", "One variant per fruit"],
+  ["Golden", "×20", "Never together with Rainbow"],
+  ["Rainbow", "×50", "Never together with Golden"],
+];
+
+const environmentalRows: [string, string, string][] = [
+  ["Goldsparkle", "×500", "499"],
+  ["Astral", "×365", "364"],
+  ["Cosmic", "×240", "239"],
+  ["Disco", "×125", "124"],
+  ["Celestial", "×120", "119"],
+  ["Shocked", "×100", "99"],
+  ["Fractured", "×92", "91"],
+  ["Aurora", "×90", "89"],
+  ["Frozen", "×10", "9"],
+  ["Rot", "×8", "7"],
+  ["Pollinated", "×3", "2"],
+];
+
+const workedExampleRows: [string, string, string][] = [
+  ["Plain Carrot, 1 kg", "10 × 1", "10"],
+  ["Plain Carrot, 3 kg", "10 × 9", "90"],
+  ["Shocked + Frozen Carrot, 1 kg", "10 × 109", "1,090"],
+  ["Golden + Shocked + Frozen Carrot, 1 kg", "10 × 2,180", "21,800"],
+  ["Plain Mango, 1 kg", "350 × 1", "350"],
+  ["Rainbow + Fractured Mango, 1 kg", "350 × 4,600", "1,610,000"],
+  ["Five Rainbow + Fractured Mangoes, 1 kg each", "5 × 1,610,000", "8,050,000"],
+  ["Rainbow + Shocked + Fractured Mango, 1 kg", "350 × 9,550", "3,342,500"],
+  ["Rainbow + Fractured Mango, 3 kg", "350 × 9 × 4,600", "14,490,000"],
+];
+
 export default function BeginnersGuidePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
@@ -94,140 +135,412 @@ export default function BeginnersGuidePage() {
           className="text-3xl sm:text-4xl font-extrabold mb-3"
           style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}
         >
-          🌱 Grow a Garden Beginner&apos;s Guide
+          🌱 Grow a Garden Beginner&apos;s Guide: How to Play, Value Your Crops and Avoid Costly
+          Mistakes
         </h1>
         <p className="text-sm max-w-3xl mx-auto leading-relaxed" style={{ color: "var(--muted)" }}>
-          Grow a Garden is a Roblox farming game with one simple loop: plant seeds, grow crops,
-          harvest them, and sell them for Sheckles. But behind that simple loop sits a real economy
-          — crop values that grow with weight, mutations that multiply a harvest many times over,
-          pets that help your garden, and a player trading market where a bad deal can cost you a
-          fortune. This guide explains the whole game from zero, with real numbers and no myths.
+          By the GrowAGardenCalcs editorial team · Last updated: 29 November 2026
         </p>
+        <p className="text-sm max-w-3xl mx-auto leading-relaxed mt-2" style={{ color: "var(--muted)" }}>
+          This is a fan-made guide. growagardencalcs.com is not affiliated with Roblox or the
+          developers of Grow a Garden.
+        </p>
+        <div
+          className="max-w-3xl mx-auto mt-6 p-4 rounded-2xl border text-left"
+          style={{ borderColor: "var(--glass-border)", background: "var(--surface-1)" }}
+        >
+          <p className="text-sm leading-relaxed" style={{ color: "var(--foreground)" }}>
+            <strong>Quick answer:</strong> In Grow a Garden you buy seeds, plant them in your
+            garden plots, harvest the fruit and sell it for Sheckles. A fruit&apos;s price is Base
+            Value × weight² × growth variant × mutation bracket. Check every fruit&apos;s weight
+            and mutations before you sell, because a mutated fruit can be worth thousands of times
+            a plain one.
+          </p>
+        </div>
       </div>
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
-        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          How the Game Works
-        </h2>
         <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          You own a garden with plots. You buy seeds from the seed shop, plant them, and wait while
-          they grow. When a crop is ready you harvest the fruit and sell it for Sheckles, the
-          game&apos;s currency. Sheckles buy more seeds, better seeds, pets, and gear — so every
-          Sheckle you earn goes back into making your garden bigger and more profitable.
+          Almost every new player makes the same first mistake. You harvest a fruit that looks
+          different from the rest, with a glow or an odd colour, and you sell it for the same price
+          as everything else. Later you learn what it was worth, and it hurts.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Learning how to play Grow a Garden well is mostly learning how value works. The game is
+          simple on the surface: plant, wait, harvest, sell. Underneath it sits a pricing system
+          with weight, growth variants and stacking mutations. Once you understand that system, you
+          stop guessing and start deciding.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          This guide takes you from your first seed to your first fair trade. It covers how the
+          game loop works, how to handle your first harvest, how crop value is calculated, what
+          mutations really do, how pets and trading fit in, and how to earn Sheckles faster. We
+          also correct the myths that cost beginners the most, like the &ldquo;×1,000 stack&rdquo;
+          and the idea that Golden and Rainbow can combine.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-          That is the whole game, but three things make it interesting. First, crops grow to
-          different weights, and heavier fruit is worth much more. Second, weather events, sprays
-          and pets can give your crops mutations, and a mutated fruit can be worth hundreds or
-          thousands of times more than a plain one. Third, you can trade crops and pets with other
-          players — and in trading, knowing the real value of what you hold is everything.
+          Everything here applies to the original Grow a Garden only. Grow a Garden 2 (GAG2) is a
+          separate game, and its numbers must never be mixed with these.
         </p>
       </div>
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          Your First Harvest, Step by Step
+          How does Grow a Garden work?
         </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Grow a Garden is a Roblox farming game built on one loop: buy seeds, plant them in your
+          garden plots, wait for the crops to grow, harvest the fruit and sell it for Sheckles.
+          Each fruit has its own weight, growth variant and mutations, and those decide what it
+          sells for.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Sheckles are the in-game currency. You spend them on seeds and other items, and you earn
+          them by selling fruit. Then you reinvest, buying better seeds, upgrades and pets, and the
+          loop repeats with higher stakes.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Four things drive almost everything else in the game:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5 mb-4" style={{ color: "var(--muted)" }}>
+          <li><strong>Crops:</strong> the site tracks 99 of them, each with its own base value.</li>
+          <li><strong>Weight:</strong> each harvested fruit has a weight, and weight is squared in the price.</li>
+          <li><strong>Mutations:</strong> special effects that raise a fruit&apos;s value, 173 of them in our data.</li>
+          <li><strong>Pets:</strong> 59 in total. They can help with mutations and are valuable in their own right.</li>
+        </ul>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          You can also trade with other players. That is where understanding value pays off most,
+          because it is where careless players lose the most.
+        </p>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          What should you do with your first harvest?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Before selling, check three things on every fruit: its weight, its growth variant and any
+          mutations. Then price it with a calculator. Most beginner losses happen in the few
+          seconds between harvesting a mutated fruit and selling it at the plain price. Looking
+          first costs nothing and can save millions of Sheckles on a rare fruit.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Here is a simple routine you can follow from your very first harvest:
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal pl-5 mb-4" style={{ color: "var(--muted)" }}>
+          <li>Buy seeds. Start with whichever crop you can afford. This guide does not quote seed prices, because they change.</li>
+          <li>Plant in your garden plots. Place seeds in your plots and give them time to grow.</li>
+          <li>Harvest the fruit. Collect the fruit when it is ready.</li>
+          <li>Inspect each fruit. Note its weight, its growth variant (Normal, Silver, Golden or Rainbow) and any mutations.</li>
+          <li>Price anything unusual. Plain fruit is simple to sell. Anything with a variant or a mutation deserves a quick calculation first.</li>
+          <li>Decide: sell, keep or trade. A fruit with high value may be worth more as a trade item than as a quick sale.</li>
+          <li>Reinvest. Put your Sheckles into more seeds, better crops or pets.</li>
+        </ol>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          Step five is the one that separates beginners who stay poor from beginners who grow
+          quickly. It takes ten seconds with the{" "}
+          <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+            crop value calculator
+          </Link>
+          , and it prevents the most expensive mistake in the game.
+        </p>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          How is a crop&apos;s value calculated?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          A crop&apos;s value is Base Value × weight multiplier × growth variant × mutation bracket,
+          rounded. On this site base values are set at 1 kg, so the weight multiplier is weight
+          squared. Roblox never published an official formula, so this version comes from the
+          Fandom wiki and is best treated as a reliable estimate.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          In full:
+        </p>
+        <p className="text-sm leading-relaxed mb-4 font-semibold" style={{ color: "var(--foreground)" }}>
+          Total Price = round(Base Value × Weight Multiplier × Variant Multiplier × Mutation
+          Multiplier)
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Here is what each part means:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5 mb-4" style={{ color: "var(--muted)" }}>
+          <li><strong>Base Value:</strong> the crop&apos;s starting price. A Carrot is 10 Sheckles and a Mango is 350 at 1 kg.</li>
+          <li><strong>Weight Multiplier:</strong> how much the fruit&apos;s weight adds. Here, it is weight squared.</li>
+          <li><strong>Variant Multiplier:</strong> the growth variant: ×1, ×5, ×20 or ×50.</li>
+          <li><strong>Mutation Multiplier:</strong> the environmental bracket, explained in the next section.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          The wiki&apos;s own version divides by each crop&apos;s base weight and never lets the
+          ratio drop below 0.95. This site defines base values at 1 kg and simplifies to weight
+          squared. For heavier fruit, the two agree.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          You can look up the base value of any crop on the{" "}
+          <Link href="/value-list" className="text-[var(--primary)] hover:underline font-semibold">
+            value list
+          </Link>
+          , and the{" "}
+          <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+            crop value calculator
+          </Link>{" "}
+          does the full multiplication for you. A friend boost, an extra multiplier on sale value,
+          and a quantity field are also built into it.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          Why does weight matter so much?
+        </h3>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Weight is squared, so value climbs faster than size. A 3 kg Carrot is worth 10 × 9 = 90
+          Sheckles before variants and mutations, while three 1 kg Carrots total only 30. One heavy
+          fruit usually beats several light ones, which is why light fruit sells cheap.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          That is the second most common beginner surprise. A small fruit is not just worth a
+          little less than a big one. It sits on the flat part of a curve that climbs steeply. A 2
+          kg Carrot is worth 40 and a 3 kg Carrot 90, because the weight multiplier is ×4 and ×9.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          What is the friend boost?
+        </h3>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          Friend boost is an extra multiplier on a crop&apos;s sale value. The crop value calculator
+          has a field for it, so your estimate can match your server. This site does not publish
+          boost percentages, so read the number in the game and enter it yourself.
+        </p>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          What are mutations in Grow a Garden?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Mutations are special effects that raise a fruit&apos;s price. There are two kinds:
+          growth variants (Normal, Silver, Golden, Rainbow), of which a fruit has only one, and
+          environmental mutations such as Shocked or Frozen, which add together in a bracket. The
+          site tracks 173 mutations in total.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          The growth variants
+        </h3>
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-sm">
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Growth variant</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Multiplier</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Key detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              {variantRows.map((row) => (
+                <tr key={row[0]} style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                  <td className="py-2 px-3 font-semibold" style={{ color: "var(--foreground)" }}>{row[0]}</td>
+                  <td className="py-2 px-3" style={{ color: "var(--muted)" }}>{row[1]}</td>
+                  <td className="py-2 px-3" style={{ color: "var(--muted)" }}>{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          Can Golden and Rainbow stack?
+        </h3>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          No. A fruit carries only one growth variant, so Golden ×20 and Rainbow ×50 can never
+          share a fruit. Anyone claiming a Golden Rainbow fruit, or a ×1,000 total built from the
+          two, is mistaken or trying to mislead you. Silver, Golden and Rainbow are alternatives,
+          not layers.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          Do mutations multiply or add?
+        </h3>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Environmental mutations add; they do not multiply. Subtract one from each multiplier,
+          sum the results, add one, and use that bracket. Shocked ×100 and Frozen ×10 give 1 + 99
+          + 9 = ×109, not ×1,000. Growth variants then multiply the bracket, which is where very
+          large totals come from.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          This is the ×1,000 myth. It comes from multiplying ×100 by ×10, which the verified
+          formula does not do. If you believe it, you will overprice every stacked fruit by nearly
+          ten times. If someone else believes it, they may try to sell you one at that price.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          The environmental mutations you will meet most
+        </h3>
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-sm">
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Mutation</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Multiplier</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Bonus added to the bracket</th>
+              </tr>
+            </thead>
+            <tbody>
+              {environmentalRows.map((row) => (
+                <tr key={row[0]} style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                  <td className="py-2 px-3 font-semibold" style={{ color: "var(--foreground)" }}>{row[0]}</td>
+                  <td className="py-2 px-3" style={{ color: "var(--muted)" }}>{row[1]}</td>
+                  <td className="py-2 px-3" style={{ color: "var(--muted)" }}>{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Goldsparkle is the strongest single mutation in our data. Pollinated is much weaker now
+          than older guides claim, because it was patched from ×11 to ×3 in the May 2, 2026 Bizzy
+          Bee update. The{" "}
+          <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-semibold">
+            mutation guide
+          </Link>{" "}
+          lists all 173.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          How do you get mutations?
+        </h3>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Mutations arrive through weather events such as thunderstorms, Aurora Borealis and meteor
+          showers, mutation sprays like the Golden Spray and Rainbow Spray, pet abilities, and
+          combination chains where two mutations merge into a stronger one. Keep crops you want
+          mutated in your plots when an event starts.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Three combination chains are verified:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5 mb-4" style={{ color: "var(--muted)" }}>
+          <li>Wet + Chilled → Frozen</li>
+          <li>Aurora + Celestial → Cosmic</li>
+          <li>Glitched + Plasma → Fractured</li>
+        </ul>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          We do not publish event schedules or drop rates, because we cannot verify them and they
+          change.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          Worked examples
+        </h3>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          These use the verified multipliers and the 1 kg base convention.
+        </p>
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-sm">
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Fruit</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Calculation</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Value in Sheckles</th>
+              </tr>
+            </thead>
+            <tbody>
+              {workedExampleRows.map((row) => (
+                <tr key={row[0]} style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                  <td className="py-2 px-3 font-semibold" style={{ color: "var(--foreground)" }}>{row[0]}</td>
+                  <td className="py-2 px-3" style={{ color: "var(--muted)" }}>{row[1]}</td>
+                  <td className="py-2 px-3" style={{ color: "var(--muted)" }}>{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          The stacked totals come from simple steps. Golden + Shocked + Frozen is 20 × 109 =
+          ×2,180. Rainbow + Fractured is 50 × 92 = ×4,600. For Rainbow + Shocked + Fractured, the
+          bracket is 1 + 99 + 91 = 191, and 50 × 191 = ×9,550.
+        </p>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          Look at the Mango rows. One fruit is worth 1,610,000 Sheckles, and a plain Mango is
+          worth 350. They can look almost the same in a trade window. That is why you check before
+          you sell.
+        </p>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          How do pets work, and how is pet value decided?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          The site tracks 59 pets. A pet&apos;s value depends on its weight, age and ability. The{" "}
+          <Link href="/pet-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+            pet calculator
+          </Link>{" "}
+          gives a baseline estimate, but no formula fully captures ability or demand, so compare
+          against similar pets before you buy or trade one.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          As a beginner, you do not need to master pets on day one. Two habits are enough:
+        </p>
         <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
-          <li>
-            <strong>Buy seeds.</strong> Start with whatever you can afford. Cheap seeds are fine —
-            the point is to get the loop moving, not to buy the most expensive seed on day one.
-          </li>
-          <li>
-            <strong>Plant them.</strong> Each seed goes into a garden plot. Different crops take
-            different amounts of time to grow, so plant a mix and always have something growing.
-          </li>
-          <li>
-            <strong>Wait for them to grow.</strong> Crops grow over time, and some keep producing
-            fruit after the first harvest. A garden that is always growing is a garden that is
-            always earning.
-          </li>
-          <li>
-            <strong>Harvest and check the value.</strong> Before you sell, check what your harvest
-            is worth with the{" "}
-            <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-semibold">
-              crop value calculator
-            </Link>
-            . Weight and mutations change the price enormously, so never sell blind.
-          </li>
-          <li>
-            <strong>Sell, then reinvest.</strong> Spend your Sheckles on more and better seeds. The
-            fastest growers are the players who reinvest everything in the early days instead of
-            sitting on a pile of currency.
-          </li>
+          <li><strong>Compare like with like.</strong> A heavier, older pet of the same name is generally worth more than a lighter, younger one. Overpaying for a light pet is a common beginner trade mistake.</li>
+          <li><strong>Treat ability as a variable.</strong> Pet abilities can matter, including as a source of mutations. We do not publish specific ability details, because we cannot verify them and they can change with patches.</li>
         </ul>
       </div>
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          How Crop Value Works
+          How do you trade fairly in Grow a Garden?
         </h2>
         <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          Every crop has a base value, defined at 1 kg. A Carrot is worth 10 at 1 kg; a Mango is
-          worth 350 at 1 kg. But value does not grow in a straight line with weight — it grows with
-          the square of the weight. A 2 kg fruit is worth about four times the 1 kg price, not
-          twice. That is why two fruits of the same crop can sell for wildly different amounts, and
-          why the heaviest fruit in your garden is often your most valuable one.
-        </p>
-        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          Base values differ hugely between crops. Cheap starter crops pay a little per fruit;
-          high-value crops like Mango pay far more. The{" "}
-          <Link href="/value-list" className="text-[var(--primary)] hover:underline font-semibold">
-            value list
+          Price every item on both sides, add up each side in Sheckles, and compare. Crops use the
+          full formula; pets use weight, age and ability. The{" "}
+          <Link href="/trade-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+            trade calculator
           </Link>{" "}
-          shows every crop&apos;s base value side by side, and the{" "}
-          <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-semibold">
-            crop value calculator
-          </Link>{" "}
-          prices any harvest by weight, mutations, quantity and friend boost. Use them before every
-          big sale — guessing a price in this game is how players lose Sheckles.
+          returns Win, Fair or Lose. Formula value is a baseline, and player demand can move real
+          prices above or below it.
         </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          The most expensive first trade looks like this:
+        </p>
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-sm">
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>You give</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>You get</th>
+                <th className="text-left py-3 px-3 font-semibold" style={{ color: "var(--muted)" }}>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style={{ borderBottom: "1px solid var(--glass-border)" }}>
+                <td className="py-2 px-3" style={{ color: "var(--muted)" }}>1 Rainbow + Fractured Mango, 1 kg = 1,610,000</td>
+                <td className="py-2 px-3" style={{ color: "var(--muted)" }}>3 plain Mangoes, 1 kg = 1,050</td>
+                <td className="py-2 px-3 font-semibold" style={{ color: "var(--foreground)" }}>Lose, by a huge margin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Appearance misleads in trades. Always price the actual stats, not the look.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          What are the red flags of a bad trade?
+        </h3>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Red flags include rushing you, refusing to let you check values, quoting a ×1,000 stack,
+          claiming Golden and Rainbow on one fruit, changing the offer at the last second, and
+          prices that look too good. Any one of them is a reason to pause. You can always say no
+          and walk away.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          A short routine prevents most regret:
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal pl-5 mb-4" style={{ color: "var(--muted)" }}>
+          <li>Slow down.</li>
+          <li>Record weight, variant and mutations for every crop, and weight, age and ability for every pet.</li>
+          <li>Run each item through the right calculator.</li>
+          <li>Total both sides in the trade calculator.</li>
+          <li>Re-check the final offer on screen before you confirm.</li>
+        </ol>
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-          One more thing about weight: fruit keeps growing while it sits on the plant, so patience
-          pays. Harvesting early gives you light fruit; letting a crop grow heavy before you pick
-          it is one of the easiest ways to earn more without spending anything.
-        </p>
-      </div>
-
-      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
-        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          Mutations: Where the Real Money Is
-        </h2>
-        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          Mutations are the single biggest lever on crop value in Grow a Garden. They arrive
-          through weather events — thunderstorms, Aurora Borealis, meteor showers — through
-          mutation sprays, and through pet abilities. There are 173 mutations in the game, and they
-          fall into two groups that work very differently.
-        </p>
-        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          <strong>Growth variants</strong> — Silver (×5), Golden (×20) and Rainbow (×50) — change
-          how the fruit grew. Only one variant can be on a fruit at a time. Golden and Rainbow can
-          never be on the same fruit, full stop.{" "}
-          <strong>Environmental mutations</strong> — Shocked (×100), Frozen (×10), Aurora (×90),
-          Celestial (×120), Fractured (×92) and many more — add into a shared bracket: each one
-          contributes its multiplier minus one. Shocked + Frozen is 1 + 99 + 9 = ×109, not ×1,000.
-          The variant then multiplies the whole bracket.
-        </p>
-        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          Worked example: a Mango (base 350) with Rainbow (×50) + Fractured (×92) has a combined
-          multiplier of 50 × 92 = <strong>×4,600</strong>, so one Mango is worth{" "}
-          <strong>350 × 4,600 = 1,610,000</strong>. Add Shocked (×100) and the bracket becomes 191,
-          so Rainbow × 191 = <strong>×9,550</strong> — a single Mango worth 3,342,500. That is why
-          players chase weather events and sprays: one good mutation can be worth more than a whole
-          garden of plain crops.
-        </p>
-        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-          The full list of every mutation, its multiplier and how to get it is in the{" "}
-          <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-semibold">
-            mutation guide
-          </Link>
-          , the stacking math is explained in the{" "}
-          <Link href="/mutation-stacking-guide" className="text-[var(--primary)] hover:underline font-semibold">
-            mutation stacking guide
-          </Link>
-          , and you can price any combination instantly in the{" "}
-          <Link href="/mutation-calculator" className="text-[var(--primary)] hover:underline font-semibold">
-            mutation calculator
+          If the other player will not wait while you do this, that tells you what you need to
+          know. For the full method, read our companion guide on{" "}
+          <Link href="/trading-guide" className="text-[var(--primary)] hover:underline font-semibold">
+            fair trading
           </Link>
           .
         </p>
@@ -235,170 +548,224 @@ export default function BeginnersGuidePage() {
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          Pets: Helpers With a Price Tag
+          How do you earn Sheckles faster?
         </h2>
         <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          Pets do more than follow you around — each one has an ability that helps your garden, and
-          each pet has a value of its own that changes with its weight and age. A heavy, older pet
-          is worth more than a light, young one of the same kind, and some pets are far more
-          valuable than others. There are 59 pets tracked on this site, from common farm animals
-          to rare event pets.
+          Grow heavy fruit, aim for high-multiplier mutations, and never sell a mutated crop
+          without pricing it first. Because weight is squared and mutations add into a bracket, a
+          few heavy, well-mutated fruits out-earn many light plain ones. Use the{" "}
+          <Link href="/seed-profit" className="text-[var(--primary)] hover:underline font-semibold">
+            seed profit calculator
+          </Link>{" "}
+          to compare crops before you spend.
         </p>
-        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-          Before you buy, sell or trade a pet, check it in the{" "}
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          A few habits compound over time:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
+          <li><strong>Price before you sell.</strong> This single habit protects your best fruit.</li>
+          <li><strong>Favour weight.</strong> A heavy fruit of a cheaper crop can beat a light fruit of a better one. Check both with the calculator.</li>
+          <li><strong>Time your mutations.</strong> Weather events are the main natural source, so keep the crops you want mutated in your plots when one starts.</li>
+          <li><strong>Use sprays and sprinklers thoughtfully.</strong> The Golden Spray and Rainbow Spray target growth variants. Some sprinklers apply specific mutations, such as the Haunted Sprinkler, which gives the ×4 Haunted mutation to crops during the Halloween event.</li>
+          <li><strong>Think about trading, not just selling.</strong> A highly mutated fruit may be worth more as a trade item than as a quick sale.</li>
+          <li><strong>Reinvest.</strong> Put Sheckles back into seeds and pets that improve your next harvest.</li>
+        </ul>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          What are the most common beginner mistakes?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          The most common mistakes are selling a mutated fruit at plain price, multiplying
+          mutations instead of adding them, believing Golden and Rainbow can stack, ignoring
+          weight, overpaying for a light pet, trusting a stranger&apos;s claimed value and using
+          multipliers from before a patch. Each can cost a fortune on a rare fruit.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
+          <li><strong>Selling a mutated fruit at plain price.</strong> One Rainbow + Fractured Mango equals 4,600 plain Mangoes of the same weight.</li>
+          <li><strong>Multiplying instead of adding.</strong> Shocked and Frozen make ×109, not ×1,000.</li>
+          <li><strong>Stacking variants.</strong> Golden and Rainbow can never be on the same fruit.</li>
+          <li><strong>Ignoring weight.</strong> Light fruit sits on the flat end of a squared curve.</li>
+          <li><strong>Overpaying for a light pet.</strong> Compare weight and age, not just the name.</li>
+          <li><strong>Trusting a claimed value.</strong> Check it yourself, every time.</li>
+          <li><strong>Using stale multipliers.</strong> Pollinated was ×11 before it became ×3.</li>
+          <li><strong>Mixing games.</strong> GAG2 numbers do not belong in a Grow a Garden calculation.</li>
+          <li><strong>Treating any calculator as official.</strong> None are, including this one.</li>
+        </ul>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          Which calculators should beginners use?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Start with the{" "}
+          <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+            crop value calculator
+          </Link>{" "}
+          for single fruit, then the{" "}
+          <Link href="/mutation-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+            mutation calculator
+          </Link>
+          , the{" "}
           <Link href="/pet-calculator" className="text-[var(--primary)] hover:underline font-semibold">
             pet calculator
-          </Link>
-          . Enter the pet, its weight and its age and you get its real value — so you never sell a
-          good pet cheap or overpay for a weak one.
-        </p>
-      </div>
-
-      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
-        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          Trading Fairly (and Not Getting Scammed)
-        </h2>
-        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          Trading is where beginners lose the most. A trade that looks even can be a disaster if
-          one side&apos;s fruit is mutated and the other&apos;s is plain — a single Rainbow +
-          Fractured Mango is worth 1,610,000, while a plain Mango is worth 350. The numbers are so
-          far apart that eyeballing a trade is useless.
-        </p>
-        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-          The rule is simple: never accept a trade without pricing both sides. Put each item into
-          the{" "}
+          </Link>{" "}
+          and the{" "}
           <Link href="/trade-calculator" className="text-[var(--primary)] hover:underline font-semibold">
             trade calculator
+          </Link>
+          . The{" "}
+          <Link href="/value-list" className="text-[var(--primary)] hover:underline font-semibold">
+            value list
           </Link>{" "}
-          and it gives you a Win, Fair or Lose verdict based on real values, including mutations
-          and weight. If the other player is rushing you, that is itself a reason to slow down and
-          check.
+          gives base numbers, and the{" "}
+          <Link href="/reverse-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+            reverse calculator
+          </Link>{" "}
+          works backward from a price. Any GAG calculator is only as good as the stats you enter
+          into it.
         </p>
-      </div>
-
-      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
-        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          Earning Sheckles Faster
-        </h2>
-        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
-          <li>
-            <strong>Let fruit grow heavy.</strong> Value scales with weight squared, so a little
-            patience before harvesting pays off many times over.
-          </li>
-          <li>
-            <strong>Never sell a mutated fruit at the plain price.</strong> Check every mutated
-            harvest with the crop calculator first — a single mutation can be worth more than the
-            rest of your garden combined.
-          </li>
-          <li>
-            <strong>Play during weather events.</strong> Thunderstorms, Aurora Borealis and meteor
-            showers are when mutations happen. Be in your garden when the sky changes.
-          </li>
-          <li>
-            <strong>Reinvest early.</strong> Spend Sheckles on seeds, not on saving. The
-            grow-sell-reinvest loop compounds: a bigger garden earns faster, which buys a bigger
-            garden.
-          </li>
-          <li>
-            <strong>Use the seed profit calculator.</strong> Before you spend on seeds, check which
-            crop actually earns the most per plot with the{" "}
-            <Link href="/seed-profit" className="text-[var(--primary)] hover:underline font-semibold">
-              seed profit calculator
-            </Link>
-            .
-          </li>
-          <li>
-            <strong>Keep up with updates.</strong> New events and crops arrive regularly — the{" "}
-            <Link href="/changelog" className="text-[var(--primary)] hover:underline font-semibold">
-              changelog
-            </Link>{" "}
-            tracks what changed on this site, and the event pages cover the big seasonal updates.
-          </li>
-        </ul>
-      </div>
-
-      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
-        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          Common Beginner Mistakes
-        </h2>
-        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
-          <li>
-            <strong>Believing Golden + Rainbow stack.</strong> They don&apos;t — they are both
-            growth variants, and only one applies. Any guide or calculator that multiplies them
-            together (the old ×1,000 claim) is wrong.
-          </li>
-          <li>
-            <strong>Multiplying environmental mutations together.</strong> Shocked (×100) +
-            Frozen (×10) is ×109, not ×1,000. The mutations add above ×1 inside one bracket.
-          </li>
-          <li>
-            <strong>Selling mutated fruit without checking.</strong> A mutated fruit can be worth
-            thousands of times its plain price. Always price it first.
-          </li>
-          <li>
-            <strong>Trading blind.</strong> If you don&apos;t know the value of what you&apos;re
-            giving away, you are the one losing the trade. Check both sides every time.
-          </li>
-          <li>
-            <strong>Harvesting too early.</strong> Light fruit sells cheap. Let crops grow heavy —
-            weight squared is the quietest money-maker in the game.
-          </li>
-          <li>
-            <strong>Trusting random value lists.</strong> Many sites still show the old wrong
-            stacking math and stale multipliers. Cross-check against the wiki and against a
-            calculator that uses the additive formula.
-          </li>
-        </ul>
-      </div>
-
-      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
-        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
-          Tools to Use on This Site
-        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          The full toolkit on growagardencalcs.com:
+        </p>
         <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
           <li>
             <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-semibold">
               Crop value calculator
             </Link>{" "}
-            — price any harvest by weight, mutations and quantity.
-          </li>
-          <li>
-            <Link href="/pet-calculator" className="text-[var(--primary)] hover:underline font-semibold">
-              Pet calculator
-            </Link>{" "}
-            — value any pet by weight, age and ability.
+            — base value, weight, variant, mutations, friend boost and quantity.
           </li>
           <li>
             <Link href="/mutation-calculator" className="text-[var(--primary)] hover:underline font-semibold">
               Mutation calculator
             </Link>{" "}
-            — stack any mutations and see the true combined multiplier.
+            — test a stack before you commit.
+          </li>
+          <li>
+            <Link href="/pet-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+              Pet calculator
+            </Link>{" "}
+            — estimates value from weight, age and ability for all 59 pets.
           </li>
           <li>
             <Link href="/trade-calculator" className="text-[var(--primary)] hover:underline font-semibold">
               Trade calculator
             </Link>{" "}
-            — Win, Fair or Lose verdict on any trade, both sides priced.
+            — compares both sides and returns Win, Fair or Lose.
           </li>
           <li>
             <Link href="/value-list" className="text-[var(--primary)] hover:underline font-semibold">
               Value list
             </Link>{" "}
-            — every crop and pet base value in one table.
+            — base values for all 99 crops.
           </li>
           <li>
             <Link href="/seed-profit" className="text-[var(--primary)] hover:underline font-semibold">
               Seed profit calculator
             </Link>{" "}
-            — which seeds actually earn the most.
+            — compare crops before you buy seeds.
+          </li>
+          <li>
+            <Link href="/reverse-calculator" className="text-[var(--primary)] hover:underline font-semibold">
+              Reverse calculator
+            </Link>{" "}
+            — work backward from a quoted price.
+          </li>
+          <li>
+            <Link href="/seed-combiner" className="text-[var(--primary)] hover:underline font-semibold">
+              Seed combiner
+            </Link>{" "}
+            — plan seed combinations.
           </li>
           <li>
             <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-semibold">
               Mutation guide
             </Link>{" "}
-            — all 173 mutations, multipliers and how to get them.
+            and{" "}
+            <Link href="/mutation-stacking-guide" className="text-[var(--primary)] hover:underline font-semibold">
+              mutation stacking guide
+            </Link>{" "}
+            — deeper reference for all 173 mutations and how they combine.
+          </li>
+          <li>
+            <Link href="/trading-guide" className="text-[var(--primary)] hover:underline font-semibold">
+              Fair trading guide
+            </Link>{" "}
+            — how to price both sides of any trade and avoid bad deals.
           </li>
         </ul>
+        <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--muted)" }}>
+          A good first habit: after every harvest, run your best fruit through the grow a garden
+          calculator before you decide what to do with it.
+        </p>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          Which updates and events matter to beginners?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          The best-documented change is Pollinated, patched from ×11 to ×3 in the May 2, 2026
+          Bizzy Bee update. The Fairy update and the Ghoul Garden Halloween event also changed the
+          game, and events can add temporary mutations such as Haunted ×4. Always check a
+          guide&apos;s last-updated date.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Patches are the reason stale numbers are dangerous. If a guide or calculator still shows
+          Pollinated at ×11, it predates the Bizzy Bee update, and its other numbers deserve a
+          second look. We deliberately do not publish event dates, because they change and we
+          cannot verify them in advance.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          Are there redeem codes?
+        </h3>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Roblox games often offer redeem codes, and they change frequently, so any list goes stale
+          quickly. This guide lists none. Check the site&apos;s wiki codes page for what is
+          currently tracked, and confirm any code in the game. Grow a Garden 2 codes belong to a
+          separate game.
+        </p>
+        <h3 className="text-lg font-bold mb-3" style={{ color: "var(--foreground)" }}>
+          Is Grow a Garden 2 the same game?
+        </h3>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          No. Grow a Garden 2 (GAG2) is a separate game, so its numbers must never be mixed with
+          the original game&apos;s. Everything in this guide applies to the original Grow a Garden
+          only; use the dedicated GAG2 pages on this site for the second game.
+        </p>
+      </div>
+
+      <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
+          How were these numbers verified, and what are the limits?
+        </h2>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          Multipliers and the formula were checked against the Fandom wiki and cross-checked with
+          other community calculators. No official formula exists, so the wiki is the best
+          available authority, not an official source. Values can change with any patch, so treat
+          results as a reliable baseline.
+        </p>
+        <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
+          <strong>Methodology.</strong> We compared the formula and each multiplier with the live
+          Fandom wiki, then cross-checked results against other calculators. Where we could not
+          verify a figure, we left it out. That is why this guide contains no seed prices, no XP
+          thresholds, no drop rates, no event dates and no redeem codes.
+        </p>
+        <p className="text-sm leading-relaxed mb-2" style={{ color: "var(--muted)" }}>
+          Limits you should know about.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5" style={{ color: "var(--muted)" }}>
+          <li>The game can change at any time, and a patch can invalidate a multiplier. Pollinated is the proof.</li>
+          <li>Pet value includes ability and demand, which no formula fully captures.</li>
+          <li>This site simplifies weight to weight squared because base values are set at 1 kg.</li>
+          <li>Formula value is a baseline. Real trades depend on what two players agree to.</li>
+          <li>This is a fan-made site, not affiliated with Roblox or the game&apos;s developers.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-4" style={{ color: "var(--muted)" }}>
+          If a number no longer matches the live game, trust the game and let us know.
+        </p>
       </div>
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border" style={{ borderColor: "var(--glass-border)" }}>
