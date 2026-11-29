@@ -154,6 +154,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/beginners-guide`,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/reverse-calculator`,
       changeFrequency: 'weekly',
       priority: 0.8,
