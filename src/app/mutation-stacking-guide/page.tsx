@@ -673,6 +673,13 @@ export default function MutationStackingGuidePage() {
             — deeper reference for the 173 tracked mutations and the first steps if you are new to
             the game.
           </li>
+          <li>
+            <Link href="/trading-guide" className="text-[var(--primary)] hover:underline font-semibold">
+              Fair trading guide
+            </Link>{" "}
+            — how to price both sides of any trade, spot bad deals and use the Win, Fair or Lose
+            verdict.
+          </li>
         </ul>
       </div>
 
