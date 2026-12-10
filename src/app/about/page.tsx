@@ -141,7 +141,7 @@ export default function AboutPage() {
         <section className="p-6 rounded-2xl border mb-8 text-left" style={{ background: "var(--surface-1)", borderColor: "var(--glass-border)" }}>
           <h2 className="text-xl font-bold mb-3" style={{ color: "var(--foreground)" }}>Partners</h2>
           <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-            Grow A Garden Calculator is listed on Enests. Our listing partner is <a href="https://aamax.co" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline font-semibold">AAMAX</a> — AI-powered web development and digital marketing.
+            Grow A Garden Calculator is listed on Enests. Our listing partner is <a href="https://aamax.co" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline font-semibold">AAMAX</a> — AI-powered web development and digital marketing. We are also listed on <a href="https://ellysdirectory.com" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline font-semibold">EllysDirectory</a> — a web directory for quality websites.
           </p>
         </section>
 
