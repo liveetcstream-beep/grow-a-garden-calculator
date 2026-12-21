@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Rainbow Turtle Grow a Garden 2 – Pet Guide & Slots";
 const pageDesc = "Rainbow Turtle in Grow a Garden 2: +30 backpack slots, Rainbow mutation premium, Turtle spawn guide, stacking tips, and trading value.";
@@ -126,6 +127,8 @@ export default function RainbowTurtleGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             ⚠️ What About the Walk Speed Penalty?
@@ -178,6 +181,8 @@ export default function RainbowTurtleGuide() {
             Turtle from an egg, it is a GAG1 guide — close that tab.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
