@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Ghost Pepper Grow a Garden 2 – Pack, Odds & Plant Size";
 const pageDesc = "Ghost Pepper in Grow a Garden 2: Mythic Ghost Pepper Pack odds, 1% drop rate, Robux costs, plant size, and multi-harvest profit.";
@@ -117,6 +118,8 @@ export default function GhostPepperGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             💰 How Much Is Ghost Pepper Worth?
@@ -156,6 +159,8 @@ export default function GhostPepperGuide() {
             <Link href="/grow-a-garden-2/trades" className="text-[var(--primary)] hover:underline font-semibold"> trades page</Link> first.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
