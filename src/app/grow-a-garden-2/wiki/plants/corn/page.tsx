@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Corn Grow a Garden 2 – Value, Price & Profit Guide";
 const pageDesc = "Corn in Grow a Garden 2: 2,500 seed price, Rare rarity, multi-harvest profits, and how to calculate long-term corn earnings.";
@@ -121,6 +122,8 @@ export default function CornGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🌱 Is Corn Multi-Harvest?
@@ -176,6 +179,8 @@ export default function CornGuide() {
             for passive income, but graduate your main plots upward.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
