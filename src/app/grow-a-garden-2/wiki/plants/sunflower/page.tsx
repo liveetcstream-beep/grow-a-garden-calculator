@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Sunflower Grow a Garden 2 – Legendary Crop Guide";
 const pageDesc = "Sunflower in Grow a Garden 2: 5M seed price, Legendary rarity, harvest-type dispute, profit math vs Cherry, and trading risks.";
@@ -126,6 +127,8 @@ export default function SunflowerGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             💰 How Much Is Sunflower Worth?
@@ -180,6 +183,8 @@ export default function SunflowerGuide() {
             players quote GAG1 numbers at GAG2 prices.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
