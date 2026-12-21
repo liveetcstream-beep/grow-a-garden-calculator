@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Grow a Garden 2 Trading Guide – How Trades Work";
 const pageDesc = "How trading works in Grow a Garden 2: trading tickets, the trade window, what's tradable, anti-scam rules, and getting fair values.";
@@ -119,6 +120,8 @@ export default function GAG2Trades() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             💹 How Do You Know If a Trade Is Fair?
@@ -157,6 +160,8 @@ export default function GAG2Trades() {
             it usually is: it&apos;s either a scam or the item is worth far less than you think.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
