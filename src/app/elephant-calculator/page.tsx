@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MUTATIONS } from "@/data/mutations";
+import AdUnit from "@/components/AdUnit";
 
 const elephantBaseValue = 2500;
 const elephantRarity = "Epic";
@@ -244,6 +245,8 @@ export default function ElephantCalculatorPage() {
       </section>
 
       {/* Elephant Base Price & Value Formula */}
+      <AdUnit slot="responsive" />
+
       <section className="mb-8">
         <div className="glass-card-static p-6">
           <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -359,6 +362,8 @@ export default function ElephantCalculatorPage() {
       </section>
 
       {/* How to Get the Elephant */}
+      <AdUnit slot="rectA" />
+
       <section className="mb-8">
         <div className="glass-card-static p-6 sm:p-8">
           <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -476,6 +481,8 @@ export default function ElephantCalculatorPage() {
       </section>
 
       {/* Elephant vs Other Epic Pets Comparison */}
+      <AdUnit slot="banner" />
+
       <section className="mb-8">
         <div className="glass-card-static p-6">
           <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
