@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Grow A Garden Fairy Update: Pets, Chests & Rewards";
 const pageDesc =
@@ -194,6 +195,8 @@ export default function FairyUpdatePage() {
 
       {/* Fairy Chests */}
       <section id="chests" className="mb-12">
+        <AdUnit slot="responsive" />
+
         <div className="glass-card-static p-6 sm:p-8">
           <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🎁 How to Get Fairy Chests
@@ -236,6 +239,8 @@ export default function FairyUpdatePage() {
       </section>
 
       {/* FAQ Section */}
+        <AdUnit slot="rectA" />
+
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           ❓ Frequently Asked Questions — Fairy Update
