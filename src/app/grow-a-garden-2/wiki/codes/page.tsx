@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Grow a Garden 2 Codes: Listed Rewards & Redemption Help";
 const pageDesc = "A reference list of reported Grow a Garden 2 codes and their listed rewards. Codes can expire; confirm each one in-game before relying on it.";
@@ -145,6 +146,8 @@ export default function GAG2Codes() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             ⌨️ How do you redeem codes in Grow a Garden 2?
@@ -204,6 +207,8 @@ export default function GAG2Codes() {
             gamble on a sketchy code list again.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
