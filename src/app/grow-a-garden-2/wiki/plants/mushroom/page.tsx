@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Mushroom Grow a Garden 2 – Price & Value Guide";
 const pageDesc = "Mushroom in Grow a Garden 2: 15,000 seed price, Epic rarity, ~13,000 sell value. Why it's an S-tier money crop.";
@@ -124,6 +125,8 @@ export default function MushroomGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🌱 Is the Mushroom Good for Mid-Game Farming?
@@ -153,6 +156,8 @@ export default function MushroomGuide() {
             updates after the next event rotation.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
