@@ -6,6 +6,7 @@ import { PETS } from "@/data/pets";
 import { MUTATIONS } from "@/data/mutations";
 import { formatDataUpdatedAt } from "@/lib/contentDates";
 import type { Metadata } from "next";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Grow a Garden Calculator: Crop, Pet & Trade Tools";
 const pageDesc = "Calculate crop values by weight and mutations, estimate pet stats, and compare trades using free fan-made tools. Results use data stored on this site.";
@@ -121,6 +122,8 @@ export default function HomePage() {
 
           {/* The new Visual Grid Dashboard */}
           <Dashboard />
+          <AdUnit slot="responsive" />
+
 
           {/* How Calculations Work - Methodology Trust Card */}
           <div className="my-8 p-6 rounded-2xl border text-left" style={{ background: "var(--surface-1)", borderColor: "var(--glass-border)" }}>
@@ -150,6 +153,8 @@ export default function HomePage() {
             </div>
           </div>
 
+          <AdUnit slot="vertical" />
+
           {/* Priority 6 Bookmark CTA Banner */}
           <div className="my-6 p-4 rounded-2xl border text-center text-xs" style={{ background: 'rgba(59,130,246,0.05)', borderColor: 'rgba(59,130,246,0.2)', color: 'var(--muted)' }}>
             📌 <strong>Tip:</strong> Bookmark the calculator for quick access. Check the data change dates and verify patch-sensitive details before using an estimate in a trade.
@@ -157,6 +162,8 @@ export default function HomePage() {
 
           {/* Priority 4 EEAT Assets */}
           <EEATAssets />
+          <AdUnit slot="banner" />
+
 
         </div>
       </section>
