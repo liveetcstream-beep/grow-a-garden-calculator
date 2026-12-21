@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const guideTitle = "Best Mutations in Grow a Garden: Ranked by Multiplier";
 const guideDesc =
@@ -290,6 +291,8 @@ export default function BestMutationsGuidePage() {
         </p>
       </div>
 
+      <AdUnit slot="responsive" />
+
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           What is each top mutation actually worth on a real fruit?
@@ -560,6 +563,8 @@ export default function BestMutationsGuidePage() {
         </p>
       </div>
 
+      <AdUnit slot="vertical" />
+
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           Which mutations should you chase first?
@@ -743,6 +748,8 @@ export default function BestMutationsGuidePage() {
           </li>
         </ul>
       </div>
+
+      <AdUnit slot="banner" />
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
