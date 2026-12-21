@@ -5,6 +5,7 @@ import { PETS } from "@/data/pets";
 import { getCanonical } from "@/lib/canonical";
 import { formatDataUpdatedAt } from "@/lib/contentDates";
 import ValueListTabs from "./ValueListTabs";
+import AdUnit from "@/components/AdUnit";
 
 const valListTitle = "Grow a Garden Values: Crop & Pet Value List (2026)";
 const valListDesc = "Browse Grow A Garden crop and pet values, compare GAG trade values, and open calculators. Dates show when each data source was last updated.";
@@ -122,6 +123,8 @@ export default function ValueListPage() {
       </div>
 
       <ValueListTabs crops={CROPS} pets={PETS} />
+      <AdUnit slot="responsive" />
+
 
       {/* How GAG values work */}
       <div className="mt-16 glass-card-static p-6 sm:p-8 rounded-2xl border" style={{ borderColor: 'var(--glass-border)' }}>
@@ -191,6 +194,8 @@ export default function ValueListPage() {
           ))}
         </div>
       </div>
+
+      <AdUnit slot="rectB" />
 
       {/* FAQ */}
       <div className="mt-16">
