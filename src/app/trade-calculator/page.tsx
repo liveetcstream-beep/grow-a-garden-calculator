@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TradeCalculator from "@/components/TradeCalculator";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const tradeCalcTitle = "Gag Trade Calculator: Win, Fair Or Lose Checker 2026";
 const tradeCalcDesc = "Use Our Free Gag Trade Calculator To Compare Grow A Garden Trade Values And Check If Your Trade Is A Win, Fair, Or Lose. No Signup Needed.";
@@ -59,6 +60,8 @@ export default function TradeCalculatorPage() {
       </div>
       
       <TradeCalculator />
+      <AdUnit slot="responsive" />
+
 
       {/* Trading Guide & Economics Section */}
       <section className="mt-16 border-t pt-12 text-center sm:text-left" style={{ borderColor: 'var(--glass-border)' }}>
@@ -84,6 +87,8 @@ export default function TradeCalculatorPage() {
               </p>
             </div>
           </div>
+
+          <AdUnit slot="rectB" />
 
           <div className="glass-card-static p-6 mb-8 text-left">
             <h3 className="text-lg font-bold mb-3 text-white">Top 3 Trading Rules in GAG</h3>
