@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MUTATIONS } from "@/data/mutations";
 import { CROPS } from "@/data/crops";
+import AdUnit from "@/components/AdUnit";
 
 // Mutation data
 const auroraMut = MUTATIONS.find((m) => m.id === "aurora")!;
@@ -344,6 +345,8 @@ export default function AuroraMutationPage() {
 
       {/* Aurora Mutation Value Calculator */}
       <section className="mb-8">
+        <AdUnit slot="responsive" />
+
         <div className="glass-card-static p-6">
           <h2 className="text-2xl font-bold mb-3" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🧮 Aurora Mutation Value Calculator
@@ -508,6 +511,8 @@ export default function AuroraMutationPage() {
 
       {/* Aurora vs Other Event Mutations */}
       <section className="mb-8">
+        <AdUnit slot="rectB" />
+
         <div className="glass-card-static p-6">
           <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             ⚔️ Aurora vs Other Event Mutations — Comparison
@@ -575,6 +580,8 @@ export default function AuroraMutationPage() {
       </section>
 
       {/* FAQ Section */}
+        <AdUnit slot="banner" />
+
       <section className="mb-8">
         <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           ❓ Aurora Mutation — Frequently Asked Questions
