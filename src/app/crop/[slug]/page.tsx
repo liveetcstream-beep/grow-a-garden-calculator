@@ -5,6 +5,7 @@ import { CROPS } from "@/data/crops";
 import { MUTATIONS } from "@/data/mutations";
 import { formatSourceDate, getDataUpdatedAt } from "@/lib/contentDates";
 import CropMiniCalculator from "./CropMiniCalculator";
+import AdUnit from "@/components/AdUnit";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -119,6 +120,8 @@ export default async function CropValuePage({ params }: PageProps) {
         </h2>
         <CropMiniCalculator crop={crop} />
       </section>
+      <AdUnit slot={crop.id.length % 2 ? "rectA" : "rectB"} />
+
 
       <section className="glass-card-static p-6 mb-8">
         <h2 className="text-xl font-bold mb-3" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -162,6 +165,8 @@ export default async function CropValuePage({ params }: PageProps) {
           </table>
         </div>
       </section>
+
+      <AdUnit slot="responsive" />
 
       <section className="glass-card-static p-6 mb-8">
         <h2 className="text-xl font-bold mb-2" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
