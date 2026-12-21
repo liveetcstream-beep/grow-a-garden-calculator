@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import MutationCalculator from "@/components/MutationCalculator";
 import Link from "next/link";
 import { MUTATIONS } from "@/data/mutations";
+import AdUnit from "@/components/AdUnit";
 
 const mutationCalcTitle = "Mutation Calculator Grow A Garden: Stack Multipliers";
 const mutationCalcDesc = "Stack Grow A Garden Mutations And Calculate The Total Multiplier On Crop Value. Use This Free Mutation Calculator For Exact Results.";
@@ -82,6 +83,8 @@ export default function MutationCalculatorPage() {
       </div>
       
       <MutationCalculator />
+      <AdUnit slot="responsive" />
+
 
       {/* How mutation stacking works */}
       <div className="glass-card-static p-6 sm:p-8 mt-12 mb-8" style={{ border: '1px solid var(--glass-border)' }}>
@@ -116,6 +119,8 @@ export default function MutationCalculatorPage() {
           ))}
         </div>
       </div>
+
+      <AdUnit slot="rectA" />
 
       {/* FAQ */}
       <div className="glass-card-static p-6 sm:p-8 mt-12">
