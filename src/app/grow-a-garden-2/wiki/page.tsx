@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Grow a Garden 2 Wiki – Codes, Plants, Pets & Guides";
 const pageDesc = "The Grow a Garden 2 wiki: redeem codes, plant and pet guides, weather tracker, mutations, night stealing and guilds. Updated for 2026.";
@@ -235,6 +236,8 @@ export default function GAG2Wiki() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🛡️ How Do I Defend My Garden Against Night Thieves?
@@ -294,6 +297,8 @@ export default function GAG2Wiki() {
             expanding your farm.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -375,6 +380,8 @@ export default function GAG2Wiki() {
             once in the <Link href="/trade-calculator" className="text-[var(--primary)] hover:underline font-semibold">trade calculator</Link> — before accepting.
           </p>
         </section>
+
+        <AdUnit slot="banner" />
 
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
