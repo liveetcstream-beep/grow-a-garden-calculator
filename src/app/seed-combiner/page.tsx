@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CROPS } from "@/data/crops";
 import SeedCombinerTool from "./SeedCombinerTool";
+import AdUnit from "@/components/AdUnit";
 
 const seedCombinerTitle = "Seed Combiner Grow A Garden - Calculator & Fruit Mechanics";
 const seedCombinerDesc = "The ultimate seed combiner grow a garden website tool. Calculate earnings for 18 watermelons, predict mutation algorithms, and master fruit mechanics.";
@@ -87,6 +88,8 @@ export default function SeedCombinerPage() {
 
       {/* Interactive Tools Component */}
       <SeedCombinerTool />
+      <AdUnit slot="responsive" />
+
 
       {/* Step-by-Step Guide: How does the seed combiner work? */}
       <div className="glass-card-static p-6 sm:p-8 mb-12 border" style={{ borderColor: 'var(--glass-border)' }}>
@@ -159,6 +162,8 @@ export default function SeedCombinerPage() {
           ))}
         </div>
       </div>
+
+      <AdUnit slot="rectB" />
 
       {/* FAQ */}
       <div className="glass-card-static p-6 sm:p-8 mt-12">
