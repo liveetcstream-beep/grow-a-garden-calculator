@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PetCalculator from "@/components/PetCalculator";
 import Link from "next/link";
 import { PETS } from "@/data/pets";
+import AdUnit from "@/components/AdUnit";
 
 const petCalcTitle = "GAG Pet Calculator | Estimate Values by Weight & Age";
 const petCalcDesc = "Estimate Grow A Garden pet values by weight, age and ability using the stats stored in this free fan-made calculator. Trade offers can vary.";
@@ -84,6 +85,8 @@ export default function PetCalculatorPage() {
       </div>
       
       <PetCalculator />
+      <AdUnit slot="responsive" />
+
 
       {/* Pet Directory for SEO Internal Linking */}
       <div className="mt-16 glass-card-static p-6">
@@ -104,6 +107,8 @@ export default function PetCalculatorPage() {
           ))}
         </div>
       </div>
+
+      <AdUnit slot="rectB" />
 
       {/* FAQ */}
       <div className="glass-card-static p-6 sm:p-8 mt-12">
