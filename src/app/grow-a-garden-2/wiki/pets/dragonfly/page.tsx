@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Golden Dragonfly Grow a Garden 2 – Value & Price Guide";
 const pageDesc = "Golden Dragonfly in Grow a Garden 2: 9M sheckle Mythic pet, 2x Gold mutation chance, trade value vs GAG1's Dragonfly — and how to get it.";
@@ -118,6 +119,8 @@ export default function DragonflyGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             ✨ What Does the Golden Dragonfly Actually Do?
@@ -175,6 +178,8 @@ export default function DragonflyGuide() {
             knowledge; anyone drastically undercutting it is baiting you.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
