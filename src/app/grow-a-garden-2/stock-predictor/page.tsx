@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "GAG2 Stock Predictor | Seed Shop Tracker 2026";
 const pageDesc = "Predict Grow a Garden 2 seed shop restocks: how the rotation works, what to buy first, and how to never miss rare seeds. Updated for 2026.";
@@ -106,6 +107,8 @@ export default function GAG2StockPredictor() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🎯 What to Buy at Every Restock
@@ -137,6 +140,8 @@ export default function GAG2StockPredictor() {
             buy blind at a restock again.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
