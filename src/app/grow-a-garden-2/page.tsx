@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Grow a Garden 2 Guide 2026 | GAG2 Wiki & Tools";
 const pageDesc = "Complete Grow a Garden 2 guide for 2026: night-stealing PVP, new crops, defenses, guilds and codes. Plus GAG2 value tools and calculators.";
@@ -118,6 +119,8 @@ export default function GrowAGarden2Hub() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🗺️ What&apos;s New in GAG2 Compared to the Original Game?
@@ -168,6 +171,8 @@ export default function GrowAGarden2Hub() {
             you buy rare seeds the moment they restock.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
