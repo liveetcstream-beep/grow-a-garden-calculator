@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const stackTitle = "Grow a Garden Mutation Stacking Formula Guide";
 const stackDesc =
@@ -226,6 +227,8 @@ export default function MutationStackingGuidePage() {
           4,600 = <strong>14,490,000 Sheckles</strong>, which is nine times the 1 kg price.
         </p>
       </div>
+
+      <AdUnit slot="responsive" />
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -459,6 +462,8 @@ export default function MutationStackingGuidePage() {
         </p>
       </div>
 
+      <AdUnit slot="rectB" />
+
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           How does crop weight affect value?
@@ -688,6 +693,8 @@ export default function MutationStackingGuidePage() {
           </li>
         </ul>
       </div>
+
+      <AdUnit slot="banner" />
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
