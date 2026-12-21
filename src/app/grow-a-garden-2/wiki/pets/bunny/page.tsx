@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "How Much Is the Bunny Worth in Grow a Garden 2?";
 const pageDesc = "Bunny value in Grow a Garden 2: 20,000 sheckles from map spawns, +5 walk speed ability, and why its trade value is low.";
@@ -118,6 +119,8 @@ export default function BunnyGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             ⚡ What Does the Bunny Do?
@@ -153,6 +156,8 @@ export default function BunnyGuide() {
             about the sequel before spending sheckles on the wrong strategy.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
