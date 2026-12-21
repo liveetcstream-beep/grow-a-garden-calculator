@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SeedProfitCalculator from "@/components/SeedProfitCalculator";
+import AdUnit from "@/components/AdUnit";
 
 const seedProfitTitle = "Seed Profit Calculator - Best Crops ROI | Grow A Garden";
 const seedProfitDesc = "Find the most profitable seeds in Grow A Garden. Calculate ROI, profit per minute, and compare all crops to maximize your earnings.";
@@ -79,6 +80,8 @@ export default function SeedProfitPage() {
         </p>
       </div>
       <SeedProfitCalculator />
+      <AdUnit slot="responsive" />
+
 
       {/* How seed profit works */}
       <div className="glass-card-static p-6 sm:p-8 mt-12 mb-8" style={{ border: '1px solid var(--glass-border)' }}>
@@ -120,6 +123,8 @@ export default function SeedProfitPage() {
           </p>
         </div>
       </div>
+
+      <AdUnit slot="rectA" />
 
       {/* FAQ */}
       <div className="glass-card-static p-6 sm:p-8">
