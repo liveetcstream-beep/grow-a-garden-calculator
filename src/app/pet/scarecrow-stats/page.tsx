@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Scarecrow Stats & Value | Pet Calculator Grow A Garden";
 const pageDesc =
@@ -226,6 +227,8 @@ export default function ScarecrowPage() {
       </section>
 
       {/* How to get */}
+      <AdUnit slot="responsive" />
+
       <section className="mb-10">
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           How do you get the Scarecrow?
@@ -307,6 +310,8 @@ export default function ScarecrowPage() {
       </section>
 
       {/* Worth it */}
+      <AdUnit slot="rectA" />
+
       <section className="mb-10">
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           Is the Scarecrow worth grinding for?
@@ -344,6 +349,8 @@ export default function ScarecrowPage() {
       </section>
 
       {/* Related */}
+      <AdUnit slot="banner" />
+
       <section className="mb-6">
         <h2 className="text-xl font-bold mb-5" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           Related guides
