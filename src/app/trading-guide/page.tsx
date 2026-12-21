@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const guideTitle = "Grow a Garden Trading Guide: Price Fair Trades";
 const guideDesc =
@@ -326,6 +327,8 @@ export default function TradingGuidePage() {
         </p>
       </div>
 
+      <AdUnit slot="responsive" />
+
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           How do you price a pet trade?
@@ -510,6 +513,8 @@ export default function TradingGuidePage() {
           by agreeing.
         </p>
       </div>
+
+      <AdUnit slot="rectA" />
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -720,6 +725,8 @@ export default function TradingGuidePage() {
           useful when you enter exact stats and read the totals behind the verdict.
         </p>
       </div>
+
+      <AdUnit slot="banner" />
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
