@@ -95,12 +95,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
       <head>
-        {/* Google AdSense */}
+        {/* Google AdSense — TEMPORARILY DISABLED (elora, 22 Dec 2026) while
+            checking a suspected traffic drop. Uncomment to re-enable ads
+            (also remove the early return in src/components/AdUnit.tsx).
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5314498336592071"
           crossOrigin="anonymous"
         />
+        */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
