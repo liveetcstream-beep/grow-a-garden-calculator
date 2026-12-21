@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Raccoon Grow a Garden 2 – How to Get & Ability";
 const pageDesc = "How to get the Raccoon pet in Grow a Garden 2: spawn chance, egg odds, price, and how its night-stealing ability works.";
@@ -126,6 +127,8 @@ export default function RaccoonGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🛡️ How Do You Stop Raccoons From Stealing Your Crops?
@@ -157,6 +160,8 @@ export default function RaccoonGuide() {
             Raccoon trade because the seller claims another buyer is waiting; that pressure is the oldest trick in the book.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
