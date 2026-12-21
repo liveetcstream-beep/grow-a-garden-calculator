@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ReverseCalculator from "@/components/ReverseCalculator";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const revTitle = "Reverse Goal Calculator - Target Coins | Grow A Garden";
 const revDesc = "Set a coin goal and calculate exactly what weight and mutations you need to reach it in Grow A Garden. The ultimate reverse target calculator.";
@@ -76,6 +77,8 @@ export default function ReverseCalculatorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(revFaqSchema) }}
       />
       <ReverseCalculator />
+      <AdUnit slot="responsive" />
+
 
       {/* How reverse planning works */}
       <div className="glass-card-static p-6 sm:p-8 mx-4 sm:mx-6 mb-8" style={{ border: '1px solid var(--glass-border)' }}>
@@ -92,6 +95,8 @@ export default function ReverseCalculatorPage() {
           Once you know the required setup, plan the grow: check <Link href="/mutation-guide" className="text-[var(--primary)] hover:underline font-bold">how to trigger each mutation</Link>, verify the crop&apos;s economics on the <Link href="/value-list" className="text-[var(--primary)] hover:underline font-bold">value list</Link>, and test forward pricing in the <Link href="/crop-calculator" className="text-[var(--primary)] hover:underline font-bold">crop calculator</Link>.
         </p>
       </div>
+
+      <AdUnit slot="rectB" />
 
       {/* FAQ */}
       <div className="glass-card-static p-6 sm:p-8 mx-4 sm:mx-6 mb-8">
