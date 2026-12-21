@@ -3,6 +3,7 @@ import { MUTATIONS } from "@/data/mutations";
 import { CROPS } from "@/data/crops";
 import { formatSourceDate, getDataUpdatedAt, getLatestSourceModifiedAt } from "@/lib/contentDates";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const mutationDataUpdatedAt = getDataUpdatedAt("mutations");
 const mutationPageUpdatedAt = getLatestSourceModifiedAt(["src/app/mutation/[slug]/page.tsx", "src/data/mutations.ts"]);
@@ -279,6 +280,8 @@ export default async function MutationPage({ params }: PageProps) {
       </div>
 
       {/* 4. Value Examples Table */}
+      <AdUnit slot={mutation.id.length % 2 ? "rectA" : "rectB"} />
+
       <div className="glass-card-static p-6 mb-8">
         <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
           <h2 className="text-lg font-bold" style={{ fontFamily: 'var(--font-display)', color: 'var(--foreground)' }}>
@@ -355,6 +358,8 @@ export default async function MutationPage({ params }: PageProps) {
       </div>
 
       {/* 7. Best Combination Strategy & Trading Advice */}
+      <AdUnit slot="responsive" />
+
       <div className="glass-card-static p-6 mb-8">
         <h2 className="text-lg font-bold mb-4 text-left" style={{ fontFamily: 'var(--font-display)', color: 'var(--foreground)' }}>
           💡 Try related calculators
@@ -462,6 +467,8 @@ export default async function MutationPage({ params }: PageProps) {
       </div>
 
       {/* 9. FAQ Section (Unique Per Mutation) */}
+      <AdUnit slot="banner" />
+
       <section className="glass-card-static p-6 sm:p-8 mb-8">
         <h2 className="text-xl font-bold mb-4 text-left" style={{ fontFamily: 'var(--font-display)', color: 'var(--foreground)' }}>
           ❓ {mutation.name} Mutation — Frequently Asked Questions
