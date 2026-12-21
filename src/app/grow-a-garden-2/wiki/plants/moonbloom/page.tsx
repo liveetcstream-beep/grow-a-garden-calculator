@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Moon Bloom Grow a Garden 2 – How to Get & Value";
 const pageDesc = "How to get the Moon Bloom in Grow a Garden 2: seed shop price, stock chance, sell value, and how it merges into the Eclipse Bloom.";
@@ -122,6 +123,8 @@ export default function MoonbloomGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🌒 How Does the Moon Bloom Merge Into the Eclipse Bloom?
@@ -162,6 +165,8 @@ export default function MoonbloomGuide() {
             If the 65–85M seed cost nearly wiped your reserves, keep farming the Moon Bloom first and merge later.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
