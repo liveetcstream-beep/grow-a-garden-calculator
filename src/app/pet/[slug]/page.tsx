@@ -5,6 +5,7 @@ import { PETS } from "@/data/pets";
 import { formatSourceDate, getDataUpdatedAt } from "@/lib/contentDates";
 import { calculatePetValue } from "@/lib/calculator";
 import PetMiniCalculator from "./PetMiniCalculator";
+import AdUnit from "@/components/AdUnit";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -132,6 +133,8 @@ export default async function PetStatsPage({ params }: PageProps) {
         </h2>
         <PetMiniCalculator pet={pet} rarityColor={rarityColor} />
       </section>
+      <AdUnit slot={pet.id.length % 2 ? "rectB" : "rectA"} />
+
 
       <section className="glass-card-static p-6 mb-8">
         <h2 className="text-xl font-bold mb-3" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>How the site&apos;s pet estimate works</h2>
@@ -196,6 +199,8 @@ export default async function PetStatsPage({ params }: PageProps) {
           </table>
         </div>
       </section>
+
+      <AdUnit slot="responsive" />
 
       <section className="glass-card-static p-6 mb-8">
         <h2 className="text-lg font-bold mb-3" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>Related pet records</h2>
