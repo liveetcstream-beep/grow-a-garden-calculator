@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const guideTitle = "Grow a Garden Beginner's Guide: Crops, Mutations & Value";
 const guideDesc =
@@ -246,6 +247,8 @@ export default function BeginnersGuidePage() {
         </p>
       </div>
 
+      <AdUnit slot="responsive" />
+
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           How is a crop&apos;s value calculated?
@@ -479,6 +482,8 @@ export default function BeginnersGuidePage() {
           <li><strong>Treat ability as a variable.</strong> Pet abilities can matter, including as a source of mutations. We do not publish specific ability details, because we cannot verify them and they can change with patches.</li>
         </ul>
       </div>
+
+      <AdUnit slot="vertical" />
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
@@ -742,6 +747,8 @@ export default function BeginnersGuidePage() {
           only; use the dedicated GAG2 pages on this site for the second game.
         </p>
       </div>
+
+      <AdUnit slot="banner" />
 
       <div className="glass-card-static p-6 sm:p-8 rounded-2xl border mb-8" style={{ borderColor: "var(--glass-border)" }}>
         <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
