@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Bamboo Grow a Garden 2 – Value, Price & Profit Guide";
 const pageDesc = "Bamboo in Grow a Garden 2: 700 seed price, Rare single-harvest crop, mutation farming use, and honest profit math vs multi-harvest crops.";
@@ -126,6 +127,8 @@ export default function BambooGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🌱 Why Does Single-Harvest Matter So Much?
@@ -178,6 +181,8 @@ export default function BambooGuide() {
             <strong> Three</strong>, don&apos;t judge Bamboo by its sticker price — judge it by lifetime profit after replant costs.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
