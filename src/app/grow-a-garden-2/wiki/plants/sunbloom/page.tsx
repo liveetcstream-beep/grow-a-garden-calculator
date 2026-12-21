@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Sun Bloom Grow a Garden 2 – Eclipse Bloom Guide";
 const pageDesc = "How to get the Sun Bloom in Grow a Garden 2: seed price, stock odds, value, and how to merge it with Moon Bloom into the Eclipse Bloom.";
@@ -123,6 +124,8 @@ export default function SunbloomGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🌒 How Do You Make the Eclipse Bloom?
@@ -156,6 +159,8 @@ export default function SunbloomGuide() {
             your garden is worth more than a &quot;perfect order&quot; you never complete.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
