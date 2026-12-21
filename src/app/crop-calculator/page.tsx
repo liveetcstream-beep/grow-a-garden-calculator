@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CropCalculator from "@/components/CropCalculator";
+import AdUnit from "@/components/AdUnit";
 
 const cropCalcTitle = "Grow A Garden Value Calculator: Exact Crop Values";
 const cropCalcDesc = "Calculate exact Grow A Garden crop values with weight scaling, mutations, and friend boost. Free GAG crop value calculator tool.";
@@ -79,6 +80,8 @@ export default function CropCalculatorPage() {
         </p>
       </div>
       <CropCalculator />
+      <AdUnit slot="responsive" />
+
 
       {/* How the calculation works */}
       <div className="glass-card-static p-6 sm:p-8 mt-12 mb-8" style={{ border: '1px solid var(--glass-border)' }}>
@@ -95,6 +98,8 @@ export default function CropCalculatorPage() {
           Use the tool above before every big harvest: enter the real weight, tick your active mutations, and you will know the exact coin value before you sell — no more guessing at the market stall. For per-crop deep dives with weight tables, open any crop on the <Link href="/value-list" className="text-[var(--primary)] hover:underline font-bold">value list</Link>.
         </p>
       </div>
+
+      <AdUnit slot="rectA" />
 
       {/* FAQ */}
       <div className="glass-card-static p-6 sm:p-8">
