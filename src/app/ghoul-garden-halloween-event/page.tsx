@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Ghoul Garden Halloween Event Archive | Grow A Garden";
 const pageDesc =
@@ -205,6 +206,8 @@ export default function GhoulGardenPage() {
 
       {/* Pets */}
       <section id="pets" className="mb-12">
+        <AdUnit slot="responsive" />
+
         <div className="glass-card-static p-6 sm:p-8">
           <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             👻 Event Pets
@@ -263,6 +266,8 @@ export default function GhoulGardenPage() {
       </section>
 
       {/* FAQ Section */}
+        <AdUnit slot="rectB" />
+
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
           ❓ Frequently Asked Questions — Ghoul Garden
