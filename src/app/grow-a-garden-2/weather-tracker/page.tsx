@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Grow a Garden 2 Weather Tracker & Event Guide";
 const pageDesc = "Track every Grow a Garden 2 weather event: Rain, Stormy, Blood Moon, Eclipse and more — each event's mutation, multiplier, and how to profit from it.";
@@ -143,6 +144,8 @@ export default function GAG2WeatherTracker() {
           </div>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             🌒 How do you trigger the Eclipse event in GAG2?
@@ -188,6 +191,8 @@ export default function GAG2WeatherTracker() {
             with this page: rare seeds in, weather-boosted harvests out.
           </p>
         </section>
+
+        <AdUnit slot="rectB" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
