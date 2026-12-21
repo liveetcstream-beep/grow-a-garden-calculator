@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonical } from "@/lib/canonical";
+import AdUnit from "@/components/AdUnit";
 
 const pageTitle = "Dragon's Breath Grow a Garden 2 – Cost, Value & Guide";
 const pageDesc = "How much does Dragon's Breath cost in GAG2? 90M sheckles, Super crop stats, stock chance, and whether it's worth the grind.";
@@ -121,6 +122,8 @@ export default function DragonsBreathGuide() {
           </p>
         </section>
 
+        <AdUnit slot="responsive" />
+
         <section>
           <h2 className="text-2xl font-bold mb-4 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
             📊 Is Dragon&apos;s Breath Worth 90 Million Sheckles?
@@ -159,6 +162,8 @@ export default function DragonsBreathGuide() {
             the crop everyone else wants to steal.
           </p>
         </section>
+
+        <AdUnit slot="rectA" />
 
         <section>
           <h2 className="text-2xl font-bold mb-6 text-left" style={{ fontFamily: "var(--font-display)", color: "var(--foreground)" }}>
