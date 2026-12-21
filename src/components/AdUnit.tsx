@@ -48,6 +48,12 @@ declare global {
 }
 
 export default function AdUnit({ slot }: { slot: AdSlotName }) {
+  // TEMPORARILY DISABLED (elora, 22 Dec 2026): all ad units commented out
+  // while checking a suspected traffic drop. To re-enable, delete this
+  // early return (and uncomment the AdSense script in src/app/layout.tsx).
+  void slot;
+  return null;
+
   const insRef = useRef<HTMLModElement>(null);
   const unit = UNITS[slot];
 
