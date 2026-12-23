@@ -58,6 +58,12 @@ export default function AdUnit({ slot }: { slot: AdSlotName }) {
   const unit = UNITS[slot];
 
   useEffect(() => {
+    // Ads only on the real domain — never on vercel.app preview URLs.
+    if (
+      window.location.hostname !== "growagardencalcs.com" &&
+      window.location.hostname !== "www.growagardencalcs.com"
+    )
+      return;
     const el = insRef.current;
     if (!el || el.getAttribute("data-adsbygoogle-status")) return;
     try {

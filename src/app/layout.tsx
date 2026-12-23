@@ -99,9 +99,10 @@ export default function RootLayout({
             checking a suspected traffic drop. Uncomment to re-enable ads
             (also remove the early return in src/components/AdUnit.tsx).
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5314498336592071"
-          crossOrigin="anonymous"
+          dangerouslySetInnerHTML={{
+            __html:
+              'if(location.hostname==="growagardencalcs.com"||location.hostname==="www.growagardencalcs.com"){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5314498336592071";document.head.appendChild(s);}',
+          }}
         />
         */}
         <script
